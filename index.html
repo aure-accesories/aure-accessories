@@ -1,608 +1,375 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="fr" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aure | Handcrafted Beaded Jewelry & Accessories</title>
-  <!-- Google Fonts: Cormorant Garamond for Editorial Serif & Plus Jakarta Sans for Clean UI -->
+  <title>Aure | Handcrafted Beaded Jewelry — Tunisia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
+          colors: {
+            cream: '#FAF8F5',
+            sand: '#F3EFEA',
+            charcoal: '#1C1B19',
+            taupe: '#7A7267',
+            gold: '#B69567',
+            blush: '#E8DCD5'
+          },
           fontFamily: {
             serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            cream: '#FAF7F2',
-            sand: '#F2ECE4',
-            blush: '#EFE3DF',
-            sage: '#DCE3DC',
-            clay: '#C89F8B',
-            terracotta: '#B57B63',
-            espresso: '#2D2724',
-            taupe: '#786E68',
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
           }
         }
       }
     };
   </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1C1B19;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D8CFC4;
+      border-radius: 9999px;
+    }
+  </style>
 </head>
-<body class="bg-cream text-espresso font-sans antialiased selection:bg-blush selection:text-espresso overflow-x-hidden">
+<body class="antialiased selection:bg-[#E8DCD5] selection:text-[#1C1B19]">
 
-  <!-- Top Announcement Bar -->
-  <div class="bg-sand text-espresso text-xs tracking-widest uppercase py-2.5 px-4 text-center border-b border-espresso/5">
-    Handcrafted in small batches • Complimentary gift pouch & thank-you card with every order
-  </div>
-
-  <!-- Sticky Navigation Header -->
-  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-espresso/5 transition-all">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <!-- Mobile Menu Toggle -->
-      <button id="mobile-menu-btn" aria-label="Open navigation menu" class="md:hidden p-2.5 -ml-2 rounded-full hover:bg-sand transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-        </svg>
-      </button>
-
-      <!-- Brand Wordmark -->
-      <a href="#" class="font-serif text-3xl sm:text-4xl tracking-[0.18em] uppercase font-medium text-espresso">
-        Aure
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-[#FAF8F5]/90 backdrop-blur-md border-b border-[#1C1B19]/8">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <a href="#" class="font-editorial text-3xl sm:text-4xl tracking-[0.22em] font-medium text-[#1C1B19]">
+        AURE
       </a>
 
-      <!-- Desktop Navigation Links -->
-      <nav class="hidden md:flex items-center space-x-8 text-xs uppercase tracking-[0.16em] text-taupe font-medium">
-        <a href="#collection" class="hover:text-espresso transition">Collection</a>
-        <a href="#our-story" class="hover:text-espresso transition">Our Craft</a>
+      <nav class="hidden md:flex items-center gap-10 text-xs uppercase tracking-[0.2em] text-[#7A7267]">
+        <a href="#collection" class="hover:text-[#1C1B19] transition">Collection</a>
+        <a href="#craft" class="hover:text-[#1C1B19] transition">Our Craft</a>
+        <a href="#footer" class="hover:text-[#1C1B19] transition">Contact</a>
       </nav>
 
-      <!-- Right Utility Actions: Add Model & Shopping Bag -->
-      <div class="flex items-center space-x-2 sm:space-x-3">
-        <!-- Studio Add Model Trigger (Visible ONLY when signed in as Administrator) -->
-        <button
-          id="nav-add-model-btn"
-          onclick="requestAddModelAccess()"
-          aria-label="Add a new jewelry model"
-          class="hidden px-3.5 py-2 rounded-full bg-sand hover:bg-blush text-espresso border border-espresso/10 text-xs font-medium items-center gap-1.5 transition"
-        >
-          <span class="text-terracotta font-bold text-sm leading-none">+</span>
-          <span>Add Model</span>
+      <div class="flex items-center gap-3">
+        <button id="openDashboardTopBtn" class="hidden text-xs uppercase tracking-[0.15em] px-3.5 py-2 rounded-full bg-[#1C1B19] text-[#FAF8F5] hover:bg-[#33312E] transition">
+          Dashboard
         </button>
 
-        <!-- Bag Trigger -->
-        <button id="open-bag-btn" aria-label="Open shopping bag" class="relative p-2.5 rounded-full hover:bg-sand transition flex items-center gap-2">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+        <button id="openCartBtn" class="relative flex items-center gap-2 px-3.5 py-2 rounded-full border border-[#1C1B19]/15 hover:border-[#1C1B19]/40 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
           </svg>
-          <span id="bag-count-badge" class="bg-espresso text-cream text-[11px] font-semibold w-5 h-5 rounded-full flex items-center justify-center">
-            0
-          </span>
+          <span id="cartCountBadge" class="w-5 h-5 rounded-full bg-[#1C1B19] text-[#FAF8F5] text-[11px] flex items-center justify-center font-medium">0</span>
         </button>
       </div>
-    </div>
-
-    <!-- Mobile Dropdown Navigation -->
-    <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-espresso/10 px-6 py-5 space-y-4">
-      <a href="#collection" onclick="toggleMobileMenu()" class="block text-base font-medium text-espresso">Collection</a>
-      <a href="#our-story" onclick="toggleMobileMenu()" class="block text-base font-medium text-espresso">Our Craft</a>
-      <button onclick="toggleMobileMenu(); openAdminModal();" class="w-full text-left text-base font-medium text-espresso flex items-center gap-2">
-        <span>🔒</span> <span id="mobile-admin-label">Connexion Admin</span>
-      </button>
-      <button id="mobile-add-model-btn" onclick="toggleMobileMenu(); requestAddModelAccess();" class="hidden w-full text-left text-base font-medium text-terracotta">+ Add New Model</button>
     </div>
   </header>
 
   <!-- Hero Section -->
-  <section class="relative overflow-hidden bg-gradient-to-b from-sand/70 via-cream to-cream pt-12 pb-20 lg:py-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <!-- Editorial Text -->
-        <div class="lg:col-span-6 text-center lg:text-left space-y-6">
-          <span class="inline-block px-4 py-1.5 rounded-full bg-blush/80 text-espresso text-xs font-medium tracking-widest uppercase">
-            Spring / Summer Capsule
-          </span>
-          <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-normal leading-[1.08] text-espresso">
-            Delicate beads, <br />
-            <span class="italic font-normal text-terracotta">strung by hand</span> <br />
-            for everyday glow.
-          </h1>
-          <p class="text-taupe text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed font-light">
-            Thoughtfully curated freshwater pearls, pastel glass seed beads, and gold-plated charms designed to celebrate friendship, memory, and effortless style.
-          </p>
-          <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-            <a href="#collection" class="w-full sm:w-auto px-8 py-4 rounded-full bg-espresso text-cream text-sm font-medium tracking-wide hover:bg-espresso/90 transition shadow-sm text-center">
-              Shop Collection
-            </a>
-            <a href="#our-story" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white text-espresso border border-espresso/15 text-sm font-medium tracking-wide hover:bg-sand/60 transition text-center">
-              Discover Our Craft
-            </a>
-          </div>
-          <!-- Trust Pillars -->
-          <div class="pt-6 grid grid-cols-3 gap-4 border-t border-espresso/10 text-left max-w-lg mx-auto lg:mx-0">
-            <div>
-              <p class="font-serif text-xl font-semibold text-espresso">100%</p>
-              <p class="text-xs text-taupe">Hand-beaded</p>
-            </div>
-            <div>
-              <p class="font-serif text-xl font-semibold text-espresso">Custom</p>
-              <p class="text-xs text-taupe">Initials & charms</p>
-            </div>
-            <div>
-              <p class="font-serif text-xl font-semibold text-espresso">24–48h</p>
-              <p class="text-xs text-taupe">Local delivery</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Hero Visual Showcase -->
-        <div class="lg:col-span-6 relative">
-          <div class="relative rounded-3xl overflow-hidden bg-blush/50 aspect-[4/5] max-w-md mx-auto shadow-xl border border-white/60">
-            <img
-              src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=80"
-              onerror="this.src='https://placehold.co/800x1000/EFE3DF/2D2724?text=Aure+Beaded+Collection'"
-              alt="Handmade pastel beaded necklaces and bracelets by Aure"
-              class="w-full h-full object-cover"
-            />
-            <!-- Floating Aesthetic Card -->
-            <div class="absolute bottom-5 left-5 right-5 bg-cream/90 backdrop-blur-md p-4 rounded-2xl border border-espresso/5 flex items-center justify-between shadow-sm">
-              <div>
-                <p class="text-[11px] uppercase tracking-widest text-taupe">Bestseller Duo</p>
-                <p class="font-serif text-lg font-medium text-espresso">Soleil & Pearl Twin Set</p>
-              </div>
-              <a href="#collection" class="px-4 py-2 rounded-full bg-espresso text-cream text-xs font-medium hover:bg-terracotta transition">
-                Explore
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Product Showcase Grid -->
-  <section id="collection" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-      <div>
-        <span class="text-xs uppercase tracking-[0.2em] text-terracotta font-medium">Curated Pieces</span>
-        <h2 class="font-serif text-4xl sm:text-5xl text-espresso mt-2">The Signature Collection</h2>
-      </div>
-
-      <!-- Category Filter Pills -->
-      <div id="category-filters" class="flex flex-wrap gap-2">
-        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs font-medium bg-espresso text-cream transition">
-          All Pieces
-        </button>
-        <button data-filter="necklaces" class="filter-btn px-4 py-2 rounded-full text-xs font-medium bg-sand text-espresso hover:bg-blush transition">
-          Short Necklaces
-        </button>
-        <button data-filter="rings" class="filter-btn px-4 py-2 rounded-full text-xs font-medium bg-sand text-espresso hover:bg-blush transition">
-          Beaded Rings
-        </button>
-        <button data-filter="twin-sets" class="filter-btn px-4 py-2 rounded-full text-xs font-medium bg-sand text-espresso hover:bg-blush transition">
-          Twin Sets
-        </button>
-        <button data-filter="bracelets" class="filter-btn px-4 py-2 rounded-full text-xs font-medium bg-sand text-espresso hover:bg-blush transition">
-          Charm Bracelets
-        </button>
-      </div>
-    </div>
-
-    <!-- Dynamic Product Grid -->
-    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
-      <!-- Populated via JavaScript / Firestore -->
-    </div>
-  </section>
-
-  <!-- Brand Story / Handcrafted with Care -->
-  <section id="our-story" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-      <div class="lg:col-span-5">
-        <div class="rounded-3xl overflow-hidden aspect-[4/5] bg-sand shadow-md">
-          <img
-            src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=800&q=80"
-            onerror="this.src='https://placehold.co/800x1000/F2ECE4/2D2724?text=Handcrafted+with+Care'"
-            alt="Artisanal jewelry crafting workspace"
-            class="w-full h-full object-cover"
-          />
-        </div>
-      </div>
-
-      <div class="lg:col-span-7 space-y-6">
-        <span class="text-xs uppercase tracking-[0.2em] text-terracotta font-medium">Slow Craft & Intentionality</span>
-        <h2 class="font-serif text-4xl sm:text-5xl text-espresso leading-tight">
-          Handcrafted with care, packaged like a love letter.
-        </h2>
-        <p class="text-taupe text-base leading-relaxed font-light">
-          Born from a love for tactile color combinations and meaningful keepsakes, every Aure piece is strung bead-by-bead in our studio. We pair luminous Japanese seed beads and natural freshwater pearls with tarnish-resistant gold-plated clasps so your favorites stay radiant season after season.
+  <section class="relative overflow-hidden border-b border-[#1C1B19]/8">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24 grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-6 space-y-6">
+        <p class="text-xs uppercase tracking-[0.28em] text-[#B69567] font-medium">
+          Handcrafted in Tunisia • Small Batch
         </p>
+        <h1 class="font-editorial text-5xl sm:text-6xl lg:text-7xl leading-[1.06] font-normal text-[#1C1B19]">
+          Delicate beads, <span class="italic text-[#7A7267]">woven</span> for everyday poetry.
+        </h1>
+        <p class="text-sm sm:text-base text-[#7A7267] max-w-md leading-relaxed font-light">
+          Each ring, choker, and twin set is strung by hand with freshwater pearls, glass seed beads, and warm gold accents.
+        </p>
+        <div class="pt-2 flex flex-wrap items-center gap-4">
+          <a href="#collection" class="px-7 py-3.5 rounded-full bg-[#1C1B19] text-[#FAF8F5] text-xs uppercase tracking-[0.2em] hover:bg-[#33312E] transition">
+            Explore Collection
+          </a>
+          <a href="https://www.instagram.com/aure.accessories.tn" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-full border border-[#1C1B19]/20 text-xs uppercase tracking-[0.2em] text-[#1C1B19] hover:border-[#1C1B19] transition">
+            @aure.accessories.tn
+          </a>
+        </div>
+      </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4">
-          <div class="p-5 rounded-2xl bg-sand/60 border border-espresso/5 space-y-2">
-            <div class="w-9 h-9 rounded-full bg-blush flex items-center justify-center text-espresso font-serif text-lg">01</div>
-            <h3 class="font-serif text-xl font-medium text-espresso">Artisanal Detail</h3>
-            <p class="text-xs text-taupe leading-relaxed">Double-knotted silk and durable memory wire tested for daily wear.</p>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-sand/60 border border-espresso/5 space-y-2">
-            <div class="w-9 h-9 rounded-full bg-sage flex items-center justify-center text-espresso font-serif text-lg">02</div>
-            <h3 class="font-serif text-xl font-medium text-espresso">Keepsake Packaging</h3>
-            <p class="text-xs text-taupe leading-relaxed">Presented in a linen drawstring pouch with a handwritten thank-you card.</p>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-sand/60 border border-espresso/5 space-y-2">
-            <div class="w-9 h-9 rounded-full bg-blush flex items-center justify-center text-espresso font-serif text-lg">03</div>
-            <h3 class="font-serif text-xl font-medium text-espresso">Doorstep Delivery</h3>
-            <p class="text-xs text-taupe leading-relaxed">Fast local courier shipping across Tunisia with Cash on Delivery.</p>
+      <div class="lg:col-span-6">
+        <div class="relative rounded-3xl overflow-hidden bg-[#F3EFEA] aspect-[4/3] shadow-sm">
+          <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1200&q=80" alt="Aure Handcrafted Beaded Jewelry" class="w-full h-full object-cover" />
+          <div class="absolute bottom-5 left-5 right-5 sm:right-auto bg-[#FAF8F5]/95 backdrop-blur-md px-5 py-3.5 rounded-2xl border border-[#1C1B19]/10">
+            <p class="text-[11px] uppercase tracking-[0.2em] text-[#7A7267]">Signature Craft</p>
+            <p class="font-editorial text-xl text-[#1C1B19]">Freshwater Pearls &amp; Glass Seed Beads</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Minimalist Footer -->
-  <footer class="bg-sand border-t border-espresso/10 pt-16 pb-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-espresso/10">
-        <div class="md:col-span-2 space-y-4">
-          <a href="#" class="font-serif text-3xl tracking-[0.18em] uppercase font-medium text-espresso">Aure</a>
-          <p class="text-sm text-taupe max-w-sm font-light leading-relaxed">
-            Handmade beaded rings, chokers, and personalized twin sets designed to bring soft warmth to your everyday jewelry rotation.
-          </p>
-          <!-- Social Links -->
-          <div class="flex items-center space-x-3 pt-2">
-            <a href="https://www.instagram.com/aure_accessories0?utm_source=ig_web_button_share_sheet&fqnt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" aria-label="Aure on Instagram" class="p-2.5 rounded-full bg-cream border border-espresso/10 text-espresso hover:bg-blush transition flex items-center gap-2 text-xs font-medium">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-              <span>Instagram</span>
-            </a>
-            <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="Aure on TikTok" class="p-2.5 rounded-full bg-cream border border-espresso/10 text-espresso hover:bg-blush transition flex items-center gap-2 text-xs font-medium">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-              <span>TikTok</span>
-            </a>
-          </div>
-        </div>
-
-        <div>
-          <h4 class="text-xs uppercase tracking-widest font-semibold text-espresso mb-4">Shop</h4>
-          <ul class="space-y-2.5 text-sm text-taupe">
-            <li><a href="#collection" class="hover:text-espresso transition">Beaded Rings</a></li>
-            <li><a href="#collection" class="hover:text-espresso transition">Short Necklaces</a></li>
-            <li><a href="#collection" class="hover:text-espresso transition">Twin Sets</a></li>
-            <li><a href="#collection" class="hover:text-espresso transition">Charm Bracelets</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="text-xs uppercase tracking-widest font-semibold text-espresso mb-4">Client Care</h4>
-          <ul class="space-y-2.5 text-sm text-taupe">
-            <li><a href="#our-story" class="hover:text-espresso transition">Jewelry Care Guide</a></li>
-            <li><a href="#our-story" class="hover:text-espresso transition">Shipping & COD Info</a></li>
-            <li><a href="#collection" class="hover:text-espresso transition">Signature Collection</a></li>
-            <li><span class="text-xs text-taupe/80">Tunis, Tunisia • Worldwide Shipping</span></li>
-          </ul>
-        </div>
+  <!-- Collection Section -->
+  <section id="collection" class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+      <div>
+        <p class="text-xs uppercase tracking-[0.25em] text-[#B69567] mb-2">Curated Pieces</p>
+        <h2 class="font-editorial text-4xl sm:text-5xl font-normal text-[#1C1B19]">The Collection</h2>
       </div>
 
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-taupe gap-4">
-        <p>© 2026 Aure Accessories. All pieces handcrafted with love.</p>
-        <div class="flex flex-wrap items-center gap-4">
-          <p>Cash on Delivery available across Tunisia</p>
-          <!-- Bouton Administrateur Fixé dans le Pied de Page -->
-          <button
-            id="admin-nav-btn"
-            onclick="openAdminModal()"
-            aria-label="Connexion et paramètres administrateur"
-            class="px-4 py-2 rounded-full bg-cream hover:bg-blush text-espresso border border-espresso/15 text-xs font-medium flex items-center gap-1.5 shadow-xs transition"
-          >
-            <span id="admin-lock-icon" class="text-terracotta text-xs">🔒</span>
-            <span id="admin-nav-label">Admin</span>
-          </button>
+      <!-- Category Filter -->
+      <div id="categoryFilters" class="flex flex-wrap gap-2">
+        <button data-cat="ALL" class="cat-btn active px-4 py-2 rounded-full text-xs uppercase tracking-[0.15em] bg-[#1C1B19] text-[#FAF8F5] transition">All</button>
+        <button data-cat="SHORT NECKLACE" class="cat-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.15em] border border-[#1C1B19]/15 text-[#7A7267] hover:text-[#1C1B19] transition">Necklaces</button>
+        <button data-cat="BEADED RINGS" class="cat-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.15em] border border-[#1C1B19]/15 text-[#7A7267] hover:text-[#1C1B19] transition">Rings</button>
+        <button data-cat="TWIN SET" class="cat-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.15em] border border-[#1C1B19]/15 text-[#7A7267] hover:text-[#1C1B19] transition">Twin Sets</button>
+        <button data-cat="CHARM BRACELET" class="cat-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.15em] border border-[#1C1B19]/15 text-[#7A7267] hover:text-[#1C1B19] transition">Bracelets</button>
+      </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div id="catalogLoader" class="text-center py-12 text-sm text-[#7A7267]">
+      Chargement de la collection...
+    </div>
+
+    <!-- Products Grid -->
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8"></div>
+  </section>
+
+  <!-- Craftsmanship Section -->
+  <section id="craft" class="bg-[#F3EFEA] border-y border-[#1C1B19]/8 py-16 sm:py-24">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 text-center space-y-6">
+      <p class="text-xs uppercase tracking-[0.28em] text-[#B69567]">Slow Jewelry</p>
+      <h2 class="font-editorial text-4xl sm:text-5xl font-normal text-[#1C1B19]">
+        Made to order, packed with care in Tunisia.
+      </h2>
+      <p class="text-sm sm:text-base text-[#7A7267] max-w-2xl mx-auto leading-relaxed font-light">
+        Every Aure creation is assembled bead by bead upon order. Cash on delivery available across all Tunisian governorates.
+      </p>
+      <div class="grid sm:grid-cols-3 gap-6 pt-6 text-left">
+        <div class="bg-[#FAF8F5] p-6 rounded-2xl border border-[#1C1B19]/8">
+          <p class="font-editorial text-2xl text-[#1C1B19] mb-1">01. Hand-Strung</p>
+          <p class="text-xs text-[#7A7267] leading-relaxed">Selected pearls, crystal beads, and durable threads crafted by hand.</p>
+        </div>
+        <div class="bg-[#FAF8F5] p-6 rounded-2xl border border-[#1C1B19]/8">
+          <p class="font-editorial text-2xl text-[#1C1B19] mb-1">02. Custom Sizing</p>
+          <p class="text-xs text-[#7A7267] leading-relaxed">Add your preferred wrist, neck, or ring note when confirming your bag.</p>
+        </div>
+        <div class="bg-[#FAF8F5] p-6 rounded-2xl border border-[#1C1B19]/8">
+          <p class="font-editorial text-2xl text-[#1C1B19] mb-1">03. Delivery in TN</p>
+          <p class="text-xs text-[#7A7267] leading-relaxed">Fast delivery across Tunisia with payment upon receipt (DT).</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Footer (with subtle Admin button) -->
+  <footer id="footer" class="py-12 px-5 sm:px-8 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#7A7267]">
+    <div class="flex items-center gap-4">
+      <span class="font-editorial text-xl tracking-[0.2em] text-[#1C1B19]">AURE</span>
+      <span>© 2026 Aure Accessories Tunisia. All rights reserved.</span>
+    </div>
+
+    <div class="flex items-center gap-6">
+      <a href="https://www.instagram.com/aure.accessories.tn" target="_blank" rel="noopener noreferrer" class="hover:text-[#1C1B19] transition">Instagram</a>
+      <button id="footerAdminBtn" class="text-[#7A7267]/70 hover:text-[#1C1B19] transition underline-offset-4 hover:underline">
+        Admin
+      </button>
     </div>
   </footer>
 
-  <!-- Administrator Login / Atelier Dashboard Modal -->
-  <div id="admin-auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/45 backdrop-blur-sm overflow-y-auto">
-    <div id="admin-auth-card" class="bg-cream rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-espresso/10 relative my-8 transition-all">
-      <!-- Header -->
-      <div class="px-6 py-5 bg-sand/70 border-b border-espresso/10 flex items-center justify-between">
-        <div>
-          <span id="admin-modal-kicker" class="text-[11px] uppercase tracking-[0.2em] text-terracotta font-semibold">Espace Administrateur</span>
-          <h3 id="admin-modal-title" class="font-serif text-2xl sm:text-3xl text-espresso">Connexion Admin</h3>
+  <!-- Cart Drawer -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div id="cartBackdrop" class="absolute inset-0 bg-[#1C1B19]/40 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-[#FAF8F5] shadow-2xl flex flex-col justify-between p-6 sm:p-8 overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-5 border-b border-[#1C1B19]/10">
+          <h3 class="font-editorial text-3xl text-[#1C1B19]">Your Bag</h3>
+          <button id="closeCartBtn" class="p-2 rounded-full hover:bg-[#F3EFEA] transition">✕</button>
         </div>
-        <button onclick="closeAdminModal()" aria-label="Fermer la fenêtre admin" class="w-9 h-9 rounded-full bg-white/90 text-espresso flex items-center justify-center hover:bg-blush transition shadow-xs">
-          ✕
+
+        <div id="cartItemsList" class="py-6 space-y-4"></div>
+
+        <!-- Order Form -->
+        <form id="checkoutForm" class="hidden pt-5 border-t border-[#1C1B19]/10 space-y-3.5">
+          <p class="text-xs uppercase tracking-[0.2em] text-[#7A7267]">Delivery Details (Tunisia)</p>
+          <input type="text" id="custName" required maxlength="80" placeholder="Nom &amp; Prénom" class="w-full px-4 py-3 rounded-xl bg-white border border-[#1C1B19]/15 text-sm focus:outline-none focus:border-[#1C1B19]" />
+          <input type="tel" id="custPhone" required maxlength="25" placeholder="Numéro de téléphone (ex: 20 123 456)" class="w-full px-4 py-3 rounded-xl bg-white border border-[#1C1B19]/15 text-sm focus:outline-none focus:border-[#1C1B19]" />
+          <input type="text" id="custAddress" required maxlength="160" placeholder="Ville &amp; Adresse complète" class="w-full px-4 py-3 rounded-xl bg-white border border-[#1C1B19]/15 text-sm focus:outline-none focus:border-[#1C1B19]" />
+          <textarea id="custNote" rows="2" maxlength="250" placeholder="Note optionnelle (taille bague, initiale, couleur...)" class="w-full px-4 py-3 rounded-xl bg-white border border-[#1C1B19]/15 text-sm focus:outline-none focus:border-[#1C1B19]"></textarea>
+
+          <div class="flex items-center justify-between pt-2 text-base font-medium">
+            <span>Total</span>
+            <span id="cartTotalDisplay">0 DT</span>
+          </div>
+
+          <button type="submit" id="submitOrderBtn" class="w-full py-3.5 rounded-full bg-[#1C1B19] text-[#FAF8F5] text-xs uppercase tracking-[0.2em] hover:bg-[#33312E] transition">
+            Confirmer la commande
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal (Firebase Authentication) -->
+  <div id="adminLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#1C1B19]/50 backdrop-blur-xs">
+    <div class="bg-[#FAF8F5] w-full max-w-sm rounded-3xl p-7 border border-[#1C1B19]/10 shadow-xl space-y-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-[#B69567]">Espace Sécurisé</p>
+          <h3 class="font-editorial text-3xl text-[#1C1B19]">Connexion Admin</h3>
+        </div>
+        <button id="closeLoginModalBtn" class="p-2 rounded-full hover:bg-[#F3EFEA]">✕</button>
+      </div>
+
+      <form id="adminLoginForm" class="space-y-4">
+        <div>
+          <label class="block text-xs text-[#7A7267] mb-1">Identifiant ou E-mail Admin</label>
+          <input type="text" id="adminUserInput" required autocomplete="username" placeholder="admin@aure-accessories.tn" class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#1C1B19]/15 text-sm focus:outline-none focus:border-[#1C1B19]" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#7A7267] mb-1">Mot de passe</label>
+          <input type="password" id="adminPassInput" required autocomplete="current-password" placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#1C1B19]/15 text-sm focus:outline-none focus:border-[#1C1B19]" />
+        </div>
+        <p id="loginErrorMsg" class="hidden text-xs text-red-600"></p>
+        <button type="submit" id="adminLoginSubmitBtn" class="w-full py-3 rounded-full bg-[#1C1B19] text-[#FAF8F5] text-xs uppercase tracking-[0.2em] hover:bg-[#33312E] transition">
+          Se connecter
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div id="adminDashboardModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-[#1C1B19]/50 backdrop-blur-xs">
+    <div class="bg-[#FAF8F5] w-full max-w-5xl max-h-[90vh] rounded-3xl border border-[#1C1B19]/10 shadow-2xl flex flex-col overflow-hidden">
+      <!-- Top Bar -->
+      <div class="px-6 py-5 border-b border-[#1C1B19]/10 flex flex-wrap items-center justify-between gap-4 bg-[#F3EFEA]">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.22em] text-[#B69567]">Aure Studio • Firebase Sécurisé</p>
+          <h3 class="font-editorial text-3xl text-[#1C1B19]">Tableau de bord Admin</h3>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="adminLogoutBtn" class="px-4 py-2 rounded-full border border-red-300 text-red-700 text-xs uppercase tracking-[0.15em] hover:bg-red-50 transition">
+            Déconnexion
+          </button>
+          <button id="closeDashboardBtn" class="p-2 rounded-full hover:bg-[#FAF8F5] transition">✕</button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="px-6 pt-4 border-b border-[#1C1B19]/10 flex gap-6 text-xs uppercase tracking-[0.18em]">
+        <button id="tabModelsBtn" class="pb-3 border-b-2 border-[#1C1B19] font-semibold text-[#1C1B19]">
+          Gérer les modèles
+        </button>
+        <button id="tabOrdersBtn" class="pb-3 border-b-2 border-transparent text-[#7A7267] hover:text-[#1C1B19]">
+          Commandes reçues (<span id="ordersCountTab">0</span>)
         </button>
       </div>
 
-      <!-- Dynamic Body (Connexion Admin / Tableau de bord Admin) -->
-      <div id="admin-modal-body" class="p-6 sm:p-7 space-y-5">
-        <!-- Rendered dynamically by renderAdminModalBody() -->
-      </div>
-    </div>
-  </div>
-
-  <!-- Quick View Product Modal -->
-  <div id="quick-view-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/40 backdrop-blur-sm">
-    <div class="bg-cream rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-espresso/10 relative animate-fadeIn">
-      <button onclick="closeQuickView()" aria-label="Close modal" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 text-espresso flex items-center justify-center hover:bg-sand transition shadow-sm">
-        ✕
-      </button>
-      <div id="quick-view-content" class="grid grid-cols-1 sm:grid-cols-2">
-        <!-- Populated dynamically -->
-      </div>
-    </div>
-  </div>
-
-  <!-- Add / Edit Model Studio Modal -->
-  <div id="add-model-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/45 backdrop-blur-sm overflow-y-auto">
-    <div class="bg-cream rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-espresso/10 relative my-8">
-      <!-- Modal Header -->
-      <div class="px-6 sm:px-8 py-5 bg-sand/70 border-b border-espresso/10 flex items-center justify-between">
-        <div>
-          <div class="flex items-center gap-2">
-            <span id="studio-modal-kicker" class="text-[11px] uppercase tracking-[0.2em] text-terracotta font-semibold">Atelier Catalog Manager</span>
-            <span id="studio-admin-badge" class="px-2.5 py-0.5 rounded-full bg-sage/80 text-espresso text-[10px] font-semibold uppercase tracking-wider">
-              Admin Mode
-            </span>
-          </div>
-          <h3 id="studio-modal-title" class="font-serif text-2xl sm:text-3xl text-espresso">Add a New Model to Aure</h3>
-        </div>
-        <div class="flex items-center gap-2">
-          <button
-            type="button"
-            onclick="closeAddModelModal(); openAdminModal();"
-            class="px-3 py-1.5 rounded-full bg-white/90 hover:bg-blush text-espresso text-[11px] font-medium border border-espresso/10 transition"
-          >
-            Admin Dashboard
-          </button>
-          <button onclick="closeAddModelModal()" aria-label="Close Add Model Studio" class="w-10 h-10 rounded-full bg-white/90 text-espresso flex items-center justify-center hover:bg-blush transition shadow-xs">
-            ✕
-          </button>
-        </div>
-      </div>
-
-      <!-- Modal Body: Form + Live Storefront Card Preview -->
-      <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <!-- Left: Model Details Form -->
-        <form id="add-model-form" onsubmit="handleSaveNewModel(event)" class="lg:col-span-7 space-y-5">
-          <input type="hidden" id="editing-model-id" value="" />
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="sm:col-span-2">
-              <label for="model-name-input" class="block text-xs uppercase tracking-widest text-taupe font-semibold mb-1.5">
-                Model Name *
-              </label>
-              <input
-                id="model-name-input"
-                type="text"
-                required
-                oninput="updateNewModelPreview()"
-                placeholder="e.g., Perle d'Été Necklace"
-                class="w-full px-4 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-espresso"
-              />
+      <!-- Body -->
+      <div class="p-6 overflow-y-auto flex-1 space-y-8">
+        <!-- Models Tab -->
+        <div id="modelsTabContent" class="space-y-8">
+          <form id="productForm" class="bg-white p-5 sm:p-6 rounded-2xl border border-[#1C1B19]/10 space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 id="productFormTitle" class="font-editorial text-2xl text-[#1C1B19]">Ajouter un nouveau modèle</h4>
+              <button type="button" id="cancelEditProductBtn" class="hidden text-xs text-[#7A7267] underline">Annuler la modification</button>
             </div>
+            <input type="hidden" id="editProductId" />
 
-            <div>
-              <label for="model-price-input" class="block text-xs uppercase tracking-widest text-taupe font-semibold mb-1.5">
-                Price (DT) *
-              </label>
-              <input
-                id="model-price-input"
-                type="number"
-                min="1"
-                step="1"
-                required
-                value="38"
-                oninput="updateNewModelPreview()"
-                class="w-full px-4 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-espresso"
-              />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
-              <label for="model-category-input" class="block text-xs uppercase tracking-widest text-taupe font-semibold mb-1.5">
-                Category *
-              </label>
-              <select
-                id="model-category-input"
-                onchange="updateNewModelPreview()"
-                class="w-full px-4 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-espresso"
-              >
-                <option value="necklaces">Short Necklaces</option>
-                <option value="rings">Beaded Rings</option>
-                <option value="twin-sets">Twin Sets</option>
-                <option value="bracelets">Charm Bracelets</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="model-badge-input" class="block text-xs uppercase tracking-widest text-taupe font-semibold mb-1.5">
-                Highlight Tag
-              </label>
-              <select
-                id="model-badge-input"
-                onchange="updateNewModelPreview()"
-                class="w-full px-4 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-espresso"
-              >
-                <option value="New Arrival">New Arrival</option>
-                <option value="Limited Edition">Limited Edition</option>
-                <option value="Handmade">Handmade</option>
-                <option value="Bestseller">Bestseller</option>
-                <option value="">No Tag</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="model-stock-status-input" class="block text-xs uppercase tracking-widest text-taupe font-semibold mb-1.5">
-                État de disponibilité *
-              </label>
-              <select
-                id="model-stock-status-input"
-                onchange="updateNewModelPreview()"
-                class="w-full px-4 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-espresso"
-              >
-                <option value="in-stock">En stock</option>
-                <option value="out-of-stock">En rupture de stock</option>
-                <option value="made-to-order">Sur commande</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Photo Upload / URL / Studio Preset -->
-          <div class="space-y-2.5">
-            <label class="block text-xs uppercase tracking-widest text-taupe font-semibold">
-              Model Photo
-            </label>
-            <div
-              id="photo-drop-zone"
-              onclick="document.getElementById('model-photo-file').click()"
-              class="cursor-pointer rounded-2xl border-2 border-dashed border-espresso/20 hover:border-terracotta bg-sand/40 hover:bg-blush/25 p-4 text-center transition"
-            >
-              <p class="text-xs font-medium text-espresso">Click to upload photo or drag & drop here</p>
-              <p id="uploaded-file-label" class="text-[11px] text-taupe mt-1">Supports JPG, PNG, WebP from your phone or computer</p>
-              <input
-                id="model-photo-file"
-                type="file"
-                accept="image/*"
-                onchange="handleModelPhotoFile(event)"
-                class="hidden"
-              />
-            </div>
-
-            <div class="flex flex-col sm:flex-row gap-2 items-center">
-              <input
-                id="model-image-url"
-                type="url"
-                oninput="handleModelImageUrl(event)"
-                placeholder="Or paste an image URL (https://...)"
-                class="w-full px-3.5 py-2 rounded-xl bg-white border border-espresso/15 text-xs focus:outline-none focus:border-espresso"
-              />
-              <div class="flex items-center gap-1.5 shrink-0">
-                <span class="text-[11px] text-taupe">Presets:</span>
-                <button type="button" onclick="selectStudioPreset('blush')" title="Blush Swatch" class="w-6 h-6 rounded-full bg-blush border border-espresso/20"></button>
-                <button type="button" onclick="selectStudioPreset('sage')" title="Sage Swatch" class="w-6 h-6 rounded-full bg-sage border border-espresso/20"></button>
-                <button type="button" onclick="selectStudioPreset('sand')" title="Sand Swatch" class="w-6 h-6 rounded-full bg-sand border border-espresso/20"></button>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div>
+                <label class="block text-xs text-[#7A7267] mb-1">Nom du modèle</label>
+                <input type="text" id="prodName" required maxlength="80" placeholder="ex: Celeste Choker" class="w-full px-3.5 py-2.5 rounded-xl border border-[#1C1B19]/15 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs text-[#7A7267] mb-1">Catégorie</label>
+                <select id="prodCategory" class="w-full px-3.5 py-2.5 rounded-xl border border-[#1C1B19]/15 text-sm bg-white">
+                  <option value="SHORT NECKLACE">SHORT NECKLACE</option>
+                  <option value="BEADED RINGS">BEADED RINGS</option>
+                  <option value="TWIN SET">TWIN SET</option>
+                  <option value="CHARM BRACELET">CHARM BRACELET</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs text-[#7A7267] mb-1">Prix (DT)</label>
+                <input type="number" id="prodPrice" required min="1" max="9999" step="1" placeholder="45" class="w-full px-3.5 py-2.5 rounded-xl border border-[#1C1B19]/15 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs text-[#7A7267] mb-1">Disponibilité</label>
+                <select id="prodStock" class="w-full px-3.5 py-2.5 rounded-xl border border-[#1C1B19]/15 text-sm bg-white">
+                  <option value="in_stock">En stock</option>
+                  <option value="out_of_stock">En rupture de stock</option>
+                  <option value="on_request">Sur commande</option>
+                </select>
               </div>
             </div>
-          </div>
 
-          <div>
-            <label for="model-materials-input" class="block text-xs uppercase tracking-widest text-taupe font-semibold mb-1.5">
-              Beads & Materials Note (Optional)
-            </label>
-            <input
-              id="model-materials-input"
-              type="text"
-              placeholder="e.g., Freshwater pearls, Miyuki glass beads, 18k gold-plated clasp"
-              class="w-full px-4 py-2.5 rounded-xl bg-white border border-espresso/15 text-xs focus:outline-none focus:border-espresso"
-            />
-          </div>
+            <div class="grid sm:grid-cols-2 gap-4 items-end">
+              <div>
+                <label class="block text-xs text-[#7A7267] mb-1">Photo depuis l'appareil (compressée auto)</label>
+                <input type="file" id="prodImageFile" accept="image/*" class="w-full text-xs text-[#7A7267] file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:bg-[#F3EFEA] file:text-[#1C1B19]" />
+              </div>
+              <div>
+                <label class="block text-xs text-[#7A7267] mb-1">Ou lien URL de l'image</label>
+                <input type="url" id="prodImageUrl" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#1C1B19]/15 text-sm" />
+              </div>
+            </div>
 
-          <div>
-            <label for="model-desc-input" class="block text-xs uppercase tracking-widest text-taupe font-semibold mb-1.5">
-              Piece Description
-            </label>
-            <textarea
-              id="model-desc-input"
-              rows="2"
-              placeholder="Describe the inspiration, length, or styling tip for this Aure model..."
-              class="w-full px-4 py-2.5 rounded-xl bg-white border border-espresso/15 text-xs focus:outline-none focus:border-espresso"
-            ></textarea>
-          </div>
-
-          <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
-            <button
-              type="button"
-              onclick="resetCustomModels()"
-              class="text-xs text-taupe hover:text-espresso underline underline-offset-4 transition"
-            >
-              Reset Catalog to Default
-            </button>
-
-            <div class="flex items-center gap-3">
-              <button
-                type="button"
-                onclick="closeAddModelModal()"
-                class="px-5 py-3 rounded-full bg-sand hover:bg-blush text-espresso text-xs font-medium transition"
-              >
-                Cancel
-              </button>
-              <button
-                id="studio-submit-btn"
-                type="submit"
-                class="px-7 py-3 rounded-full bg-espresso text-cream text-xs font-medium hover:bg-terracotta transition shadow-sm"
-              >
-                Publish Model to Collection
+            <div class="flex items-center justify-between pt-2">
+              <span id="productSaveStatus" class="text-xs text-[#7A7267]"></span>
+              <button type="submit" id="saveProductBtn" class="px-6 py-3 rounded-full bg-[#1C1B19] text-[#FAF8F5] text-xs uppercase tracking-[0.2em] hover:bg-[#33312E] transition">
+                Enregistrer le modèle
               </button>
             </div>
-          </div>
-        </form>
+          </form>
 
-        <!-- Right: Live Storefront Card Preview -->
-        <div class="lg:col-span-5 bg-sand/50 rounded-2xl p-5 border border-espresso/10 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] uppercase tracking-widest text-taupe font-semibold">Live Storefront Preview</span>
-            <span class="text-[11px] text-terracotta font-medium">DT Pricing</span>
+          <!-- Admin Models List -->
+          <div class="space-y-3">
+            <h4 class="font-editorial text-2xl text-[#1C1B19]">Catalogue synchronisé (<span id="adminModelsCount">0</span>)</h4>
+            <div id="adminModelsList" class="grid sm:grid-cols-2 gap-4"></div>
           </div>
-          <div id="new-model-live-preview" class="max-w-[260px] mx-auto">
-            <!-- Rendered dynamically by updateNewModelPreview() -->
-          </div>
+        </div>
+
+        <!-- Orders Tab -->
+        <div id="ordersTabContent" class="hidden space-y-4">
+          <div id="adminOrdersList" class="space-y-4"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Slide-Over Shopping Bag & Checkout Drawer -->
-  <div id="bag-drawer-overlay" class="fixed inset-0 z-50 hidden bg-espresso/40 backdrop-blur-xs transition-opacity">
-    <div id="bag-drawer" class="fixed inset-y-0 right-0 max-w-md w-full bg-cream shadow-2xl flex flex-col justify-between transform translate-x-full transition-transform duration-300">
-      <!-- Drawer Header -->
-      <div class="p-6 border-b border-espresso/10 flex items-center justify-between bg-sand/40">
-        <div>
-          <h3 class="font-serif text-2xl text-espresso">Your Jewelry Bag</h3>
-          <p id="drawer-item-subtitle" class="text-xs text-taupe">0 items selected</p>
-        </div>
-        <button id="close-bag-btn" aria-label="Close shopping bag" class="p-2.5 rounded-full hover:bg-sand transition">
-          ✕
-        </button>
-      </div>
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full bg-[#1C1B19] text-[#FAF8F5] text-xs tracking-wide shadow-lg"></div>
 
-      <!-- Drawer Body (Cart Items OR Checkout Form OR Confirmation) -->
-      <div id="bag-drawer-body" class="flex-1 overflow-y-auto p-6 space-y-4">
-        <!-- Rendered dynamically -->
-      </div>
-
-      <!-- Drawer Footer -->
-      <div id="bag-drawer-footer" class="p-6 border-t border-espresso/10 bg-sand/40 space-y-4">
-        <!-- Rendered dynamically -->
-      </div>
-    </div>
-  </div>
-
-  <!-- Subtle Toast Notification -->
-  <div id="toast-notification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-espresso text-cream px-6 py-3 rounded-full text-xs font-medium tracking-wide shadow-lg opacity-0 pointer-events-none transition-all duration-300">
-    Added to your Aure bag
-  </div>
-
-  <!-- Firebase Firestore Real-Time Sync Module -->
+  <!-- Firebase & Application Logic -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
     import {
       getFirestore,
       collection,
       doc,
       setDoc,
+      addDoc,
       updateDoc,
       deleteDoc,
       onSnapshot,
       getDocs,
-      writeBatch
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAokggpjs_OVt_aZHLh7bFVz9XduDJbWMk",
@@ -615,1742 +382,686 @@
     };
 
     const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
     const db = getFirestore(app);
 
-    const productsCol = collection(db, "products");
-    const ordersCol = collection(db, "orders");
+    const DEFAULT_ADMIN_EMAIL = "admin@aure-accessories.tn";
 
-    let productsUnsubscribe = null;
-    let ordersUnsubscribe = null;
-    let hasSeededDefaultProducts = false;
-
-    async function seedDefaultProductsIfEmpty() {
-      if (hasSeededDefaultProducts) return;
-      hasSeededDefaultProducts = true;
-      try {
-        const snapshot = await getDocs(productsCol);
-        if (snapshot.empty && Array.isArray(window.defaultProducts)) {
-          const batch = writeBatch(db);
-          window.defaultProducts.forEach((item, index) => {
-            const docRef = doc(db, "products", item.id);
-            batch.set(docRef, {
-              ...item,
-              sortOrder: index + 1,
-              updatedAt: Date.now() + index
-            });
-          });
-          await batch.commit();
-        }
-      } catch (err) {
-        console.warn("Firestore seed check fallback:", err);
-      }
-    }
-
-    function startRealtimeListeners() {
-      if (productsUnsubscribe) productsUnsubscribe();
-      if (ordersUnsubscribe) ordersUnsubscribe();
-
-      productsUnsubscribe = onSnapshot(
-        productsCol,
-        async (snapshot) => {
-          if (snapshot.empty && !hasSeededDefaultProducts) {
-            await seedDefaultProductsIfEmpty();
-            return;
-          }
-          const cloudProducts = snapshot.docs.map(d => ({
-            id: d.id,
-            ...d.data()
-          }));
-          cloudProducts.sort((a, b) => {
-            const orderA = typeof a.sortOrder === "number" ? a.sortOrder : Number(String(a.id).replace(/\D/g, "")) || 9999;
-            const orderB = typeof b.sortOrder === "number" ? b.sortOrder : Number(String(b.id).replace(/\D/g, "")) || 9999;
-            return orderA - orderB;
-          });
-          window.applyCloudProducts(cloudProducts);
-        },
-        (error) => {
-          console.warn("Firestore products listener error, using local fallback:", error);
-        }
-      );
-
-      ordersUnsubscribe = onSnapshot(
-        ordersCol,
-        (snapshot) => {
-          const cloudOrders = snapshot.docs.map(d => ({
-            id: d.id,
-            ...d.data()
-          }));
-          cloudOrders.sort((a, b) => (b.createdTimestamp || 0) - (a.createdTimestamp || 0));
-          window.applyCloudOrders(cloudOrders);
-        },
-        (error) => {
-          console.warn("Firestore orders listener error, using local fallback:", error);
-        }
-      );
-    }
-
-    window.cloudStore = {
-      async saveProduct(product) {
-        const docId = String(product.id);
-        const docRef = doc(db, "products", docId);
-        await setDoc(docRef, {
-          ...product,
-          id: docId,
-          updatedAt: Date.now()
-        }, { merge: true });
-      },
-      async updateProductStock(productId, stockStatus) {
-        const docRef = doc(db, "products", String(productId));
-        await updateDoc(docRef, {
-          stockStatus,
-          updatedAt: Date.now()
-        });
-      },
-      async deleteProduct(productId) {
-        const docRef = doc(db, "products", String(productId));
-        await deleteDoc(docRef);
-      },
-      async resetToDefaultProducts(defaults) {
-        const snapshot = await getDocs(productsCol);
-        const batch = writeBatch(db);
-        snapshot.docs.forEach(d => batch.delete(d.ref));
-        defaults.forEach((item, index) => {
-          const docRef = doc(db, "products", String(item.id));
-          batch.set(docRef, {
-            ...item,
-            id: String(item.id),
-            sortOrder: index + 1,
-            updatedAt: Date.now() + index
-          });
-        });
-        await batch.commit();
-      },
-      async createOrder(order) {
-        const docId = String(order.id);
-        const docRef = doc(db, "orders", docId);
-        await setDoc(docRef, {
-          ...order,
-          id: docId,
-          createdTimestamp: Date.now()
-        });
-      },
-      async updateOrderStatus(orderId, status) {
-        const docRef = doc(db, "orders", String(orderId));
-        await updateDoc(docRef, {
-          status,
-          updatedAt: Date.now()
-        });
-      },
-      async deleteOrder(orderId) {
-        const docRef = doc(db, "orders", String(orderId));
-        await deleteDoc(docRef);
-      },
-      async clearDeliveredOrders(deliveredIds) {
-        const batch = writeBatch(db);
-        deliveredIds.forEach(id => {
-          batch.delete(doc(db, "orders", String(id)));
-        });
-        await batch.commit();
-      }
-    };
-
-    startRealtimeListeners();
-  </script>
-
-  <script>
-    // --- Default Catalog Data (Prices stored in TND / DT) ---
     const defaultProducts = [
       {
-        id: 'p1',
-        name: 'Celeste Freshwater Choker',
-        category: 'necklaces',
-        categoryLabel: 'Short Necklace',
-        priceTND: 45,
-        badge: 'Bestseller',
-        stockStatus: 'in-stock',
-        image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80',
-        fallback: 'https://placehold.co/600x750/EFE3DF/2D2724?text=Celeste+Choker',
-        description: 'Irregular baroque freshwater pearls paired with soft blush Japanese seed beads and an 18k gold-plated lobster clasp (38cm + 5cm extender).'
+        id: "prod-1",
+        name: "Celeste Freshwater Choker",
+        category: "SHORT NECKLACE",
+        price: 45,
+        stock: "in_stock",
+        image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80",
+        createdAt: 1700000001
       },
       {
-        id: 'p2',
-        name: 'Petal & Pearl Ring Trio',
-        category: 'rings',
-        categoryLabel: 'Beaded Rings',
-        priceTND: 24,
-        badge: 'Set of 3',
-        stockStatus: 'in-stock',
-        image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=80',
-        fallback: 'https://placehold.co/600x750/DCE3DC/2D2724?text=Petal+Ring+Trio',
-        description: 'Three stackable floral seed-bead rings crafted on flexible Japanese elastic thread in sage, cream, and rose quartz tones.'
+        id: "prod-2",
+        name: "Petal & Pearl Ring Trio",
+        category: "BEADED RINGS",
+        price: 24,
+        stock: "in_stock",
+        image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80",
+        createdAt: 1700000002
       },
       {
-        id: 'p3',
-        name: 'Amour Initial Twin Set',
-        category: 'twin-sets',
-        categoryLabel: 'Twin Set',
-        priceTND: 54,
-        badge: 'Gift Favorite',
-        stockStatus: 'made-to-order',
-        image: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80',
-        fallback: 'https://placehold.co/600x750/F2ECE4/2D2724?text=Amour+Twin+Set',
-        description: 'Two matching pastel beaded bracelets featuring gold-rimmed mother-of-pearl letter tiles and delicate heart charms.'
+        id: "prod-3",
+        name: "Amour Initial Twin Set",
+        category: "TWIN SET",
+        price: 54,
+        stock: "on_request",
+        image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80",
+        createdAt: 1700000003
       },
       {
-        id: 'p4',
-        name: 'Soleil Charm Bracelet',
-        category: 'bracelets',
-        categoryLabel: 'Charm Bracelet',
-        priceTND: 35,
-        badge: 'New',
-        stockStatus: 'in-stock',
-        image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80',
-        fallback: 'https://placehold.co/600x750/EFE3DF/2D2724?text=Soleil+Bracelet',
-        description: 'Warm honey-amber glass beads accented with a mini gold sunburst medallion and freshwater pearl drops.'
+        id: "prod-4",
+        name: "Soleil Charm Bracelet",
+        category: "CHARM BRACELET",
+        price: 35,
+        stock: "in_stock",
+        image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80",
+        createdAt: 1700000004
       },
       {
-        id: 'p5',
-        name: 'Meadow Daisy Short Necklace',
-        category: 'necklaces',
-        categoryLabel: 'Short Necklace',
-        priceTND: 42,
-        badge: '',
-        stockStatus: 'in-stock',
-        image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=700&q=80',
-        fallback: 'https://placehold.co/600x750/DCE3DC/2D2724?text=Meadow+Daisy+Necklace',
-        description: 'Hand-woven micro daisy chain in creamy ivory and butter yellow beads. Lightweight and effortless for layering.'
+        id: "prod-5",
+        name: "Luna Pearl Strand",
+        category: "SHORT NECKLACE",
+        price: 48,
+        stock: "in_stock",
+        image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80",
+        createdAt: 1700000005
       },
       {
-        id: 'p6',
-        name: 'Nacre & Gold Ring Duo',
-        category: 'rings',
-        categoryLabel: 'Beaded Rings',
-        priceTND: 20,
-        badge: '',
-        stockStatus: 'in-stock',
-        image: 'https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=700&q=80',
-        fallback: 'https://placehold.co/600x750/F2ECE4/2D2724?text=Nacre+Ring+Duo',
-        description: 'Minimalist duo combining tiny 14k gold-filled spacer beads with lustrous natural river pearls.'
+        id: "prod-6",
+        name: "Rosée Crystal Ring",
+        category: "BEADED RINGS",
+        price: 18,
+        stock: "in_stock",
+        image: "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=800&q=80",
+        createdAt: 1700000006
       },
       {
-        id: 'p7',
-        name: 'Sisters of the Sea Twin Set',
-        category: 'twin-sets',
-        categoryLabel: 'Twin Set',
-        priceTND: 58,
-        badge: 'Limited',
-        stockStatus: 'made-to-order',
-        image: 'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=700&q=80',
-        fallback: 'https://placehold.co/600x750/EFE3DF/2D2724?text=Sea+Twin+Set',
-        description: 'Ocean-mist blue glass beads paired with mini shell charms—one for you and one for someone dear.'
+        id: "prod-7",
+        name: "Nacre Duo Bracelet Set",
+        category: "TWIN SET",
+        price: 50,
+        stock: "on_request",
+        image: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=800&q=80",
+        createdAt: 1700000007
       },
       {
-        id: 'p8',
-        name: 'Evil Eye Protection Bracelet',
-        category: 'bracelets',
-        categoryLabel: 'Charm Bracelet',
-        priceTND: 32,
-        badge: '',
-        stockStatus: 'out-of-stock',
-        image: 'https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=700&q=80',
-        fallback: 'https://placehold.co/600x750/DCE3DC/2D2724?text=Evil+Eye+Bracelet',
-        description: 'Handmade glass lampwork evil eye centerpiece flanked by milky quartz beads and gold accents.'
+        id: "prod-8",
+        name: "Étoile Minimal Choker",
+        category: "SHORT NECKLACE",
+        price: 42,
+        stock: "out_of_stock",
+        image: "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=800&q=80",
+        createdAt: 1700000008
       }
     ];
-    window.defaultProducts = defaultProducts;
 
-    const STOCK_STATUS_CONFIG = {
-      'in-stock': {
-        label: 'En stock',
-        badgeClass: 'bg-sage text-espresso',
-        dotClass: 'bg-emerald-700'
-      },
-      'out-of-stock': {
-        label: 'En rupture de stock',
-        badgeClass: 'bg-red-100 text-red-800',
-        dotClass: 'bg-red-600'
-      },
-      'made-to-order': {
-        label: 'Sur commande',
-        badgeClass: 'bg-blush text-espresso',
-        dotClass: 'bg-terracotta'
+    let products = [];
+    let orders = [];
+    let cart = JSON.parse(localStorage.getItem("aure_cart") || "[]");
+    let activeCategory = "ALL";
+    let currentAdminUser = null;
+    let failedAttempts = 0;
+    let lockUntil = 0;
+    let ordersUnsubscribe = null;
+
+    // Escape HTML to prevent XSS
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.add("hidden"), 3200);
+    }
+
+    function getStockBadge(stock) {
+      if (stock === "out_of_stock") {
+        return `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium bg-red-50 text-red-700 border border-red-200">
+          <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>En rupture de stock
+        </span>`;
       }
-    };
-
-    function getStockMeta(status) {
-      return STOCK_STATUS_CONFIG[status] || STOCK_STATUS_CONFIG['in-stock'];
-    }
-
-    const CATALOG_STORAGE_KEY = 'aure_full_catalog_v2';
-    const ORDERS_STORAGE_KEY = 'aure_orders_v1';
-    const ADMIN_CREDS_KEY = 'aure_admin_creds';
-    const ADMIN_SESSION_KEY = 'aure_admin_session_active';
-
-    function loadCatalogFromStorage() {
-      try {
-        const savedCatalog = localStorage.getItem(CATALOG_STORAGE_KEY);
-        if (savedCatalog) {
-          const parsed = JSON.parse(savedCatalog);
-          if (Array.isArray(parsed)) return parsed;
-        }
-      } catch (e) {}
-      return defaultProducts.map(p => ({ ...p }));
-    }
-
-    function saveCatalogToStorage() {
-      try {
-        localStorage.setItem(CATALOG_STORAGE_KEY, JSON.stringify(products));
-      } catch (err) {
-        showToast('Warning: Storage limit reached for large image');
+      if (stock === "on_request") {
+        return `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Sur commande
+        </span>`;
       }
-    }
-
-    function loadOrdersFromStorage() {
-      try {
-        const raw = localStorage.getItem(ORDERS_STORAGE_KEY);
-        return raw ? JSON.parse(raw) : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveOrdersToStorage() {
-      try {
-        localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
-      } catch (e) {}
-    }
-
-    let products = loadCatalogFromStorage();
-    let orders = loadOrdersFromStorage();
-
-    window.applyCloudProducts = function (cloudProducts) {
-      products = Array.isArray(cloudProducts) ? cloudProducts : [];
-      saveCatalogToStorage();
-      renderProducts();
-      if (isAdminAuthenticated && !document.getElementById('admin-auth-modal').classList.contains('hidden')) {
-        renderAdminModalBody();
-      }
-    };
-
-    window.applyCloudOrders = function (cloudOrders) {
-      orders = Array.isArray(cloudOrders) ? cloudOrders : [];
-      saveOrdersToStorage();
-      updateAdminUIState();
-      if (isAdminAuthenticated && !document.getElementById('admin-auth-modal').classList.contains('hidden')) {
-        renderAdminModalBody();
-      }
-    };
-
-    // --- Identifiants Administrateur Fixes (admin / admin12345) ---
-    const FIXED_ADMIN_USER = 'admin';
-    const FIXED_ADMIN_MDP = 'admin12345';
-
-    try {
-      localStorage.removeItem(ADMIN_CREDS_KEY);
-    } catch (e) {}
-
-    let isAdminAuthenticated = false;
-    try {
-      isAdminAuthenticated = sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
-    } catch (e) {
-      isAdminAuthenticated = false;
-    }
-
-    let pendingActionAfterLogin = null;
-    let activeAdminTab = 'orders';
-
-    function getStoredAdminCreds() {
-      return { username: FIXED_ADMIN_USER, mdp: FIXED_ADMIN_MDP };
-    }
-
-    function updateAdminUIState() {
-      const creds = getStoredAdminCreds();
-      const navBtn = document.getElementById('admin-nav-btn');
-      const lockIcon = document.getElementById('admin-lock-icon');
-      const navLabel = document.getElementById('admin-nav-label');
-      const navAddModelBtn = document.getElementById('nav-add-model-btn');
-      const mobileAddModelBtn = document.getElementById('mobile-add-model-btn');
-      const mobileLabel = document.getElementById('mobile-admin-label');
-      const studioBadge = document.getElementById('studio-admin-badge');
-
-      const pendingOrdersCount = orders.filter(o => o.status === 'Pending').length;
-
-      if (isAdminAuthenticated) {
-        navBtn.className = 'px-4 py-2 rounded-full bg-sage/90 hover:bg-sage text-espresso border border-espresso/15 text-xs font-medium flex items-center gap-1.5 shadow-xs transition';
-        lockIcon.textContent = '🔓';
-        navLabel.innerHTML = `${creds.username}${pendingOrdersCount > 0 ? ` <span class="ml-1 px-1.5 py-0.2 rounded-full bg-terracotta text-cream text-[10px]">${pendingOrdersCount}</span>` : ''}`;
-        if (navAddModelBtn) {
-          navAddModelBtn.classList.remove('hidden');
-          navAddModelBtn.classList.add('flex');
-        }
-        if (mobileAddModelBtn) mobileAddModelBtn.classList.remove('hidden');
-        if (mobileLabel) mobileLabel.textContent = `Tableau Admin (${creds.username})`;
-        if (studioBadge) studioBadge.textContent = `Admin : ${creds.username}`;
-      } else {
-        navBtn.className = 'px-4 py-2 rounded-full bg-cream hover:bg-blush text-espresso border border-espresso/15 text-xs font-medium flex items-center gap-1.5 shadow-xs transition';
-        lockIcon.textContent = '🔒';
-        navLabel.textContent = 'Admin';
-        if (navAddModelBtn) {
-          navAddModelBtn.classList.add('hidden');
-          navAddModelBtn.classList.remove('flex');
-        }
-        if (mobileAddModelBtn) mobileAddModelBtn.classList.add('hidden');
-        if (mobileLabel) mobileLabel.textContent = 'Connexion Admin';
-      }
-    }
-
-    function requestAddModelAccess() {
-      if (isAdminAuthenticated) {
-        openAddModelModal();
-      } else {
-        showToast('Connexion administrateur requise pour ajouter un modèle');
-        pendingActionAfterLogin = 'openAddModel';
-        openAdminModal();
-      }
-    }
-
-    function openAdminModal(defaultTab) {
-      if (defaultTab) activeAdminTab = defaultTab;
-      const modal = document.getElementById('admin-auth-modal');
-      renderAdminModalBody();
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeAdminModal() {
-      const modal = document.getElementById('admin-auth-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      pendingActionAfterLogin = null;
-    }
-
-    document.getElementById('admin-auth-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'admin-auth-modal') closeAdminModal();
-    });
-
-    function togglePasswordVisibility(inputId, btnEl) {
-      const input = document.getElementById(inputId);
-      if (!input) return;
-      if (input.type === 'password') {
-        input.type = 'text';
-        btnEl.textContent = 'Masquer';
-      } else {
-        input.type = 'password';
-        btnEl.textContent = 'Afficher';
-      }
-    }
-
-    function setAdminTab(tab) {
-      activeAdminTab = tab;
-      renderAdminModalBody();
-    }
-
-    function renderAdminModalBody() {
-      const creds = getStoredAdminCreds();
-      const card = document.getElementById('admin-auth-card');
-      const kicker = document.getElementById('admin-modal-kicker');
-      const title = document.getElementById('admin-modal-title');
-      const body = document.getElementById('admin-modal-body');
-
-      if (!isAdminAuthenticated) {
-        card.className = 'bg-cream rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-espresso/10 relative my-8 transition-all';
-        kicker.textContent = 'Espace Administrateur';
-        title.textContent = 'Connexion Admin';
-        body.innerHTML = `
-          <p class="text-xs text-taupe leading-relaxed">
-            Connectez-vous avec votre identifiant <span class="font-semibold text-espresso">admin</span> et votre mot de passe (MDP) pour recevoir les commandes et gérer les modèles.
-          </p>
-          <form onsubmit="handleAdminLogin(event)" class="space-y-4">
-            <div>
-              <label for="login-admin-user" class="block text-xs uppercase tracking-widest text-taupe font-semibold mb-1.5">
-                Nom d'utilisateur *
-              </label>
-              <input
-                id="login-admin-user"
-                type="text"
-                required
-                placeholder="Entrez le nom d'utilisateur"
-                autocomplete="off"
-                class="w-full px-4 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-espresso"
-              />
-            </div>
-
-            <div>
-              <label for="login-admin-mdp" class="block text-xs uppercase tracking-widest text-taupe font-semibold mb-1.5">
-                Mot de passe (MDP) *
-              </label>
-              <div class="relative">
-                <input
-                  id="login-admin-mdp"
-                  type="password"
-                  required
-                  placeholder="Entrez votre MDP"
-                  class="w-full px-4 py-2.5 pr-16 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-espresso"
-                />
-                <button
-                  type="button"
-                  onclick="togglePasswordVisibility('login-admin-mdp', this)"
-                  class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-medium text-taupe hover:text-espresso"
-                >
-                  Afficher
-                </button>
-              </div>
-            </div>
-
-            <p id="admin-auth-error" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 px-3.5 py-2 rounded-xl"></p>
-
-            <button
-              type="submit"
-              class="w-full py-3.5 rounded-full bg-espresso text-cream text-sm font-medium hover:bg-terracotta transition shadow-sm"
-            >
-              Se connecter
-            </button>
-          </form>
-        `;
-        return;
-      }
-
-      card.className = 'bg-cream rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-espresso/10 relative my-8 transition-all';
-      kicker.textContent = 'Tableau de Bord Admin';
-      title.textContent = `Bonjour, ${creds.username}`;
-
-      const pendingCount = orders.filter(o => o.status === 'Pending').length;
-
-      const tabsHeaderHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-espresso/10">
-          <div class="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onclick="setAdminTab('orders')"
-              class="px-4 py-2 rounded-full text-xs font-medium transition flex items-center gap-1.5 ${activeAdminTab === 'orders' ? 'bg-espresso text-cream' : 'bg-sand text-espresso hover:bg-blush'}"
-            >
-              <span>Commandes reçues</span>
-              <span class="px-2 py-0.5 rounded-full text-[10px] ${activeAdminTab === 'orders' ? 'bg-terracotta text-cream' : 'bg-cream text-espresso'}">${orders.length}</span>
-            </button>
-            <button
-              type="button"
-              onclick="setAdminTab('models')"
-              class="px-4 py-2 rounded-full text-xs font-medium transition flex items-center gap-1.5 ${activeAdminTab === 'models' ? 'bg-espresso text-cream' : 'bg-sand text-espresso hover:bg-blush'}"
-            >
-              <span>Gérer les modèles (${products.length})</span>
-            </button>
-          </div>
-
-          <div class="flex items-center gap-2">
-            <button
-              type="button"
-              onclick="closeAdminModal(); openAddModelModal();"
-              class="px-4 py-2 rounded-full bg-terracotta text-cream text-xs font-medium hover:bg-espresso transition"
-            >
-              + Ajouter un modèle
-            </button>
-            <button
-              type="button"
-              onclick="handleAdminLogout()"
-              class="px-3.5 py-2 rounded-full bg-cream hover:bg-blush text-espresso text-xs font-medium border border-espresso/15 transition"
-            >
-              Déconnexion
-            </button>
-          </div>
-        </div>
-      `;
-
-      let tabContentHTML = '';
-
-      if (activeAdminTab === 'orders') {
-        if (orders.length === 0) {
-          tabContentHTML = `
-            <div class="py-12 text-center bg-sand/40 rounded-2xl border border-espresso/5 space-y-2">
-              <p class="font-serif text-2xl text-espresso">Aucune commande reçue pour le moment</p>
-              <p class="text-xs text-taupe max-w-md mx-auto">
-                Lorsqu'un client valide une commande à la livraison, son nom, téléphone, adresse, note cadeau et articles commandés apparaîtront ici en temps réel.
-              </p>
-            </div>
-          `;
-        } else {
-          tabContentHTML = `
-            <div class="flex items-center justify-between text-xs text-taupe">
-              <span>${pendingCount} commande${pendingCount === 1 ? '' : 's'} en attente</span>
-              <button type="button" onclick="clearDeliveredOrders()" class="hover:text-espresso underline underline-offset-4">
-                Effacer les commandes livrées
-              </button>
-            </div>
-            <div class="space-y-4 max-h-[55vh] overflow-y-auto pr-1">
-              ${orders.map(order => {
-                const badgeStyle =
-                  order.status === 'Delivered'
-                    ? 'bg-sage text-espresso'
-                    : order.status === 'Confirmed'
-                    ? 'bg-blush text-espresso'
-                    : 'bg-terracotta text-cream';
-
-                const statusLabel =
-                  order.status === 'Delivered'
-                    ? 'Livrée'
-                    : order.status === 'Confirmed'
-                    ? 'Confirmée'
-                    : 'En attente';
-
-                return `
-                  <div class="p-5 rounded-2xl bg-white border border-espresso/10 shadow-xs space-y-3">
-                    <div class="flex flex-wrap items-start justify-between gap-2 border-b border-espresso/10 pb-3">
-                      <div>
-                        <div class="flex items-center gap-2">
-                          <span class="font-serif text-xl font-semibold text-espresso">${order.customerName}</span>
-                          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider ${badgeStyle}">
-                            ${statusLabel}
-                          </span>
-                        </div>
-                        <p class="text-xs text-taupe mt-0.5">
-                          Commande #${order.id} • ${order.createdAt}
-                        </p>
-                      </div>
-                      <div class="text-right">
-                        <p class="font-serif text-xl font-semibold text-espresso">${formatPrice(order.totalTND)}</p>
-                        <p class="text-[11px] text-taupe">Paiement à la livraison</p>
-                      </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                      <div class="p-3 rounded-xl bg-sand/50 space-y-1">
-                        <p class="text-[10px] uppercase tracking-widest text-taupe font-semibold">Client & Adresse</p>
-                        <p class="text-espresso font-medium">📞 ${order.phone}</p>
-                        <p class="text-espresso">📍 ${order.address}</p>
-                        ${order.giftNote ? `<p class="text-terracotta italic pt-1">💌 Note cadeau : "${order.giftNote}"</p>` : ''}
-                      </div>
-
-                      <div class="p-3 rounded-xl bg-sand/50 space-y-1">
-                        <p class="text-[10px] uppercase tracking-widest text-taupe font-semibold">Articles commandés</p>
-                        <ul class="space-y-1 text-espresso">
-                          ${order.items.map(it => `
-                            <li class="flex justify-between">
-                              <span>${it.qty}× ${it.name}</span>
-                              <span class="font-medium">${formatPrice(it.priceTND * it.qty)}</span>
-                            </li>
-                          `).join('')}
-                        </ul>
-                      </div>
-                    </div>
-
-                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                      <div class="flex flex-wrap items-center gap-2">
-                        <span class="text-[11px] text-taupe">Statut :</span>
-                        <button
-                          type="button"
-                          onclick="updateOrderStatus('${order.id}', 'Pending')"
-                          class="px-3 py-1 rounded-full text-[11px] border transition ${order.status === 'Pending' ? 'bg-espresso text-cream border-espresso' : 'bg-cream text-espresso border-espresso/15 hover:bg-sand'}"
-                        >
-                          En attente
-                        </button>
-                        <button
-                          type="button"
-                          onclick="updateOrderStatus('${order.id}', 'Confirmed')"
-                          class="px-3 py-1 rounded-full text-[11px] border transition ${order.status === 'Confirmed' ? 'bg-espresso text-cream border-espresso' : 'bg-cream text-espresso border-espresso/15 hover:bg-sand'}"
-                        >
-                          Confirmée
-                        </button>
-                        <button
-                          type="button"
-                          onclick="updateOrderStatus('${order.id}', 'Delivered')"
-                          class="px-3 py-1 rounded-full text-[11px] border transition ${order.status === 'Delivered' ? 'bg-espresso text-cream border-espresso' : 'bg-cream text-espresso border-espresso/15 hover:bg-sand'}"
-                        >
-                          Livrée
-                        </button>
-                      </div>
-
-                      <button
-                        type="button"
-                        onclick="deleteOrder('${order.id}')"
-                        class="px-3 py-1 rounded-full text-[11px] text-red-700 hover:bg-red-50 border border-red-200 transition"
-                      >
-                        Supprimer
-                      </button>
-                    </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          `;
-        }
-      } else {
-        tabContentHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <p class="text-xs text-taupe">Modifiez l'état (En stock / Rupture / Sur commande), les détails ou supprimez n'importe quel modèle.</p>
-            <div class="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onclick="exportCatalogJson()"
-                class="text-xs text-espresso hover:text-terracotta underline underline-offset-4"
-              >
-                Exporter JSON
-              </button>
-              <button
-                type="button"
-                onclick="document.getElementById('import-catalog-file').click()"
-                class="text-xs text-espresso hover:text-terracotta underline underline-offset-4"
-              >
-                Importer JSON
-              </button>
-              <input id="import-catalog-file" type="file" accept="application/json" onchange="importCatalogJson(event)" class="hidden" />
-              <button
-                type="button"
-                onclick="resetCustomModels()"
-                class="text-xs text-taupe hover:text-espresso underline underline-offset-4"
-              >
-                Réinitialiser les 8 modèles par défaut
-              </button>
-            </div>
-          </div>
-          <div class="space-y-3 max-h-[55vh] overflow-y-auto pr-1">
-            ${products.map(model => {
-              const currentStock = model.stockStatus || 'in-stock';
-              const stockMeta = getStockMeta(currentStock);
-              return `
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-white border border-espresso/10">
-                <div class="flex items-center gap-3.5 min-w-0">
-                  <img
-                    src="${model.image}"
-                    onerror="this.src='${model.fallback || studioPresets.blush}'"
-                    alt="${model.name}"
-                    class="w-14 h-16 rounded-xl object-cover bg-sand shrink-0"
-                  />
-                  <div class="min-w-0">
-                    <div class="flex flex-wrap items-center gap-2">
-                      <h4 class="font-serif text-lg font-medium text-espresso truncate">${model.name}</h4>
-                      ${model.badge ? `<span class="px-2 py-0.5 rounded-full bg-sand text-[10px] text-espresso">${model.badge}</span>` : ''}
-                      <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${stockMeta.badgeClass}">${stockMeta.label}</span>
-                    </div>
-                    <p class="text-xs text-taupe">${model.categoryLabel} • <span class="font-semibold text-espresso">${formatPrice(model.priceTND)}</span></p>
-                  </div>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-2 shrink-0">
-                  <select
-                    aria-label="Changer l'état de ${model.name}"
-                    onchange="updateModelStockStatus('${model.id}', this.value)"
-                    class="px-3 py-2 rounded-full bg-sand/80 border border-espresso/15 text-xs font-medium text-espresso focus:outline-none focus:border-espresso"
-                  >
-                    <option value="in-stock" ${currentStock === 'in-stock' ? 'selected' : ''}>En stock</option>
-                    <option value="out-of-stock" ${currentStock === 'out-of-stock' ? 'selected' : ''}>En rupture de stock</option>
-                    <option value="made-to-order" ${currentStock === 'made-to-order' ? 'selected' : ''}>Sur commande</option>
-                  </select>
-                  <button
-                    type="button"
-                    onclick="closeAdminModal(); openEditModelModal('${model.id}');"
-                    class="px-4 py-2 rounded-full bg-sand hover:bg-blush text-espresso text-xs font-medium transition"
-                  >
-                    ✎ Modifier
-                  </button>
-                  <button
-                    type="button"
-                    onclick="deleteModel('${model.id}')"
-                    class="px-4 py-2 rounded-full bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 text-xs font-medium transition"
-                  >
-                    Supprimer
-                  </button>
-                </div>
-              </div>
-            `;
-            }).join('')}
-          </div>
-        `;
-      }
-
-      body.innerHTML = tabsHeaderHTML + tabContentHTML;
-    }
-
-    async function updateModelStockStatus(modelId, newStatus) {
-      if (!isAdminAuthenticated) return;
-      const model = products.find(p => p.id === modelId);
-      if (!model) return;
-      model.stockStatus = newStatus;
-      saveCatalogToStorage();
-      renderProducts();
-      renderAdminModalBody();
-      showToast(`"${model.name}" : ${getStockMeta(newStatus).label}`);
-      if (window.cloudStore) {
-        try {
-          await window.cloudStore.updateProductStock(modelId, newStatus);
-        } catch (err) {
-          console.warn("Firestore stock update fallback:", err);
-        }
-      }
-    }
-
-    async function updateOrderStatus(orderId, newStatus) {
-      if (!isAdminAuthenticated) return;
-      const order = orders.find(o => o.id === orderId);
-      if (!order) return;
-      order.status = newStatus;
-      saveOrdersToStorage();
-      updateAdminUIState();
-      renderAdminModalBody();
-      showToast(`Commande #${orderId} mise à jour`);
-      if (window.cloudStore) {
-        try {
-          await window.cloudStore.updateOrderStatus(orderId, newStatus);
-        } catch (err) {
-          console.warn("Firestore order status fallback:", err);
-        }
-      }
-    }
-
-    async function deleteOrder(orderId) {
-      if (!isAdminAuthenticated) return;
-      orders = orders.filter(o => o.id !== orderId);
-      saveOrdersToStorage();
-      updateAdminUIState();
-      renderAdminModalBody();
-      showToast(`Commande #${orderId} supprimée`);
-      if (window.cloudStore) {
-        try {
-          await window.cloudStore.deleteOrder(orderId);
-        } catch (err) {
-          console.warn("Firestore delete order fallback:", err);
-        }
-      }
-    }
-
-    async function clearDeliveredOrders() {
-      if (!isAdminAuthenticated) return;
-      const deliveredIds = orders.filter(o => o.status === 'Delivered').map(o => o.id);
-      orders = orders.filter(o => o.status !== 'Delivered');
-      saveOrdersToStorage();
-      updateAdminUIState();
-      renderAdminModalBody();
-      showToast('Commandes livrées effacées');
-      if (window.cloudStore && deliveredIds.length > 0) {
-        try {
-          await window.cloudStore.clearDeliveredOrders(deliveredIds);
-        } catch (err) {
-          console.warn("Firestore clear delivered fallback:", err);
-        }
-      }
-    }
-
-    function showAdminError(msg) {
-      const errEl = document.getElementById('admin-auth-error');
-      if (!errEl) return;
-      errEl.textContent = msg;
-      errEl.classList.remove('hidden');
-    }
-
-    function completeAdminLoginSuccess(username) {
-      isAdminAuthenticated = true;
-      try {
-        sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
-      } catch (e) {}
-      updateAdminUIState();
-      renderProducts();
-
-      const nextAction = pendingActionAfterLogin;
-      closeAdminModal();
-      showToast(`Connecté en tant que ${username}`);
-
-      if (nextAction === 'openAddModel') {
-        openAddModelModal();
-      }
-    }
-
-    function handleAdminLogin(event) {
-      event.preventDefault();
-      const username = document.getElementById('login-admin-user').value.trim();
-      const mdp = document.getElementById('login-admin-mdp').value;
-      const creds = getStoredAdminCreds();
-
-      if (username !== creds.username || mdp !== creds.mdp) {
-        showAdminError('Nom d’utilisateur ou mot de passe (MDP) incorrect.');
-        return;
-      }
-
-      completeAdminLoginSuccess(creds.username);
-    }
-
-    function handleAdminLogout() {
-      isAdminAuthenticated = false;
-      try {
-        sessionStorage.removeItem(ADMIN_SESSION_KEY);
-      } catch (e) {}
-      updateAdminUIState();
-      renderProducts();
-      closeAdminModal();
-      showToast('Déconnecté de l’espace Admin');
-    }
-
-    // --- Global Application State ---
-    let activeFilter = 'all';
-    let cart = [];
-    let drawerView = 'cart';
-
-    const studioPresets = {
-      blush: 'https://placehold.co/600x750/EFE3DF/2D2724?text=Aure+%E2%80%A2+Blush+Edition',
-      sage: 'https://placehold.co/600x750/DCE3DC/2D2724?text=Aure+%E2%80%A2+Sage+Edition',
-      sand: 'https://placehold.co/600x750/F2ECE4/2D2724?text=Aure+%E2%80%A2+Atelier+Piece'
-    };
-    let draftModelImage = studioPresets.blush;
-
-    function formatPrice(priceTND) {
-      return `${priceTND} DT`;
+      return `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-800 border border-emerald-200">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>En stock
+      </span>`;
     }
 
     function renderProducts() {
-      const grid = document.getElementById('product-grid');
-      const filtered = activeFilter === 'all'
+      const grid = document.getElementById("productsGrid");
+      const loader = document.getElementById("catalogLoader");
+      loader.classList.add("hidden");
+
+      const filtered = activeCategory === "ALL"
         ? products
-        : products.filter(p => p.category === activeFilter);
+        : products.filter(p => p.category === activeCategory);
 
-      const productCardsHTML = filtered.map(product => {
-        const stockStatus = product.stockStatus || 'in-stock';
-        const stockMeta = getStockMeta(stockStatus);
-        const isOutOfStock = stockStatus === 'out-of-stock';
+      if (!filtered.length) {
+        grid.innerHTML = `<p class="col-span-full text-center text-sm text-[#7A7267] py-10">Aucun modèle disponible dans cette catégorie.</p>`;
+        return;
+      }
 
+      grid.innerHTML = filtered.map(p => {
+        const isOut = p.stock === "out_of_stock";
+        const safeImg = escapeHtml(p.image || "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80");
         return `
-        <article class="group bg-white rounded-3xl overflow-hidden border border-espresso/5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between relative ${isOutOfStock ? 'opacity-85' : ''}">
-          <div>
-            <div class="relative aspect-[4/5] bg-sand overflow-hidden">
-              <img
-                src="${product.image}"
-                onerror="this.src='${product.fallback || studioPresets.blush}'"
-                alt="${product.name}"
-                class="w-full h-full object-cover group-hover:scale-105 transition duration-500 ${isOutOfStock ? 'grayscale-[35%]' : ''}"
-              />
-              <div class="absolute top-3.5 left-3.5 flex flex-col gap-1.5 items-start">
-                ${product.badge ? `
-                  <span class="bg-cream/90 backdrop-blur-xs text-espresso text-[11px] font-medium px-3 py-1 rounded-full">
-                    ${product.badge}
-                  </span>
-                ` : ''}
-                <span class="inline-flex items-center gap-1.5 backdrop-blur-xs text-[10px] font-semibold px-2.5 py-1 rounded-full ${stockMeta.badgeClass}">
-                  <span class="w-1.5 h-1.5 rounded-full ${stockMeta.dotClass}"></span>
-                  ${stockMeta.label}
-                </span>
-              </div>
-              ${isAdminAuthenticated ? `
-                <div class="absolute top-3.5 right-3.5 flex items-center gap-1.5 z-10">
-                  <button
-                    onclick="openEditModelModal('${product.id}')"
-                    title="Modify model"
-                    aria-label="Modify model"
-                    class="w-7 h-7 rounded-full bg-cream/95 text-espresso hover:bg-espresso hover:text-cream text-xs font-semibold flex items-center justify-center shadow-xs transition"
-                  >
-                    ✎
-                  </button>
-                  <button
-                    onclick="deleteModel('${product.id}')"
-                    title="Delete model"
-                    aria-label="Delete model"
-                    class="w-7 h-7 rounded-full bg-cream/95 text-espresso hover:bg-terracotta hover:text-cream text-xs font-semibold flex items-center justify-center shadow-xs transition"
-                  >
-                    ×
-                  </button>
+          <article class="group bg-white rounded-3xl overflow-hidden border border-[#1C1B19]/8 flex flex-col justify-between shadow-2xs hover:shadow-md transition">
+            <div>
+              <div class="relative aspect-[4/5] bg-[#F3EFEA] overflow-hidden">
+                <img src="${safeImg}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 ${isOut ? "opacity-75 grayscale-[25%]" : ""}" />
+                <div class="absolute top-3.5 left-3.5">
+                  ${getStockBadge(p.stock)}
                 </div>
-              ` : ''}
-              <button
-                onclick="openQuickView('${product.id}')"
-                class="absolute bottom-3.5 left-3.5 right-3.5 py-2.5 rounded-full bg-cream/95 backdrop-blur-xs text-espresso text-xs font-medium opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition duration-300 shadow-sm hover:bg-white"
-              >
-                Quick View
-              </button>
-            </div>
-            <div class="p-5 pb-2">
-              <p class="text-[11px] uppercase tracking-widest text-taupe">${product.categoryLabel}</p>
-              <h3 class="font-serif text-xl font-medium text-espresso mt-1">${product.name}</h3>
-            </div>
-          </div>
-          <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-2">
-            <span class="font-medium text-base text-espresso">${formatPrice(product.priceTND)}</span>
-            ${isOutOfStock ? `
-              <span class="px-3.5 py-2 rounded-full bg-sand/70 text-taupe text-xs font-medium cursor-not-allowed">
-                Rupture
-              </span>
-            ` : `
-              <button
-                onclick="addToBag('${product.id}')"
-                class="px-4 py-2 rounded-full bg-sand hover:bg-espresso hover:text-cream text-espresso text-xs font-medium transition"
-              >
-                + Add to Bag
-              </button>
-            `}
-          </div>
-        </article>
-      `;
-      }).join('');
-
-      const addModelCardHTML = isAdminAuthenticated ? `
-        <button
-          type="button"
-          onclick="requestAddModelAccess()"
-          class="group rounded-3xl border-2 border-dashed border-espresso/20 hover:border-terracotta bg-sand/40 hover:bg-blush/35 p-6 flex flex-col items-center justify-center text-center min-h-[360px] transition-all"
-        >
-          <div class="w-14 h-14 rounded-full bg-cream border border-espresso/15 group-hover:bg-espresso group-hover:text-cream text-terracotta text-2xl flex items-center justify-center shadow-xs transition mb-4">
-            +
-          </div>
-          <span class="text-[11px] uppercase tracking-[0.2em] text-terracotta font-semibold">
-            Admin Studio Space
-          </span>
-          <h3 class="font-serif text-2xl text-espresso mt-1">Add a New Model</h3>
-          <p class="text-xs text-taupe max-w-[210px] mt-2 leading-relaxed">
-            Upload a photo, set your price in DT, and showcase a new handmade Aure creation.
-          </p>
-        </button>
-      ` : '';
-
-      grid.innerHTML = productCardsHTML + addModelCardHTML;
-    }
-
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(b => {
-          b.className = 'filter-btn px-4 py-2 rounded-full text-xs font-medium bg-sand text-espresso hover:bg-blush transition';
-        });
-        btn.className = 'filter-btn active px-4 py-2 rounded-full text-xs font-medium bg-espresso text-cream transition';
-        activeFilter = btn.dataset.filter;
-        renderProducts();
-      });
-    });
-
-    function openQuickView(productId) {
-      const product = products.find(p => p.id === productId);
-      if (!product) return;
-
-      const stockStatus = product.stockStatus || 'in-stock';
-      const stockMeta = getStockMeta(stockStatus);
-      const isOutOfStock = stockStatus === 'out-of-stock';
-
-      const modal = document.getElementById('quick-view-modal');
-      const content = document.getElementById('quick-view-content');
-
-      content.innerHTML = `
-        <div class="bg-sand aspect-square sm:aspect-auto">
-          <img
-            src="${product.image}"
-            onerror="this.src='${product.fallback}'"
-            alt="${product.name}"
-            class="w-full h-full object-cover"
-          />
-        </div>
-        <div class="p-7 sm:p-8 flex flex-col justify-between space-y-6">
-          <div class="space-y-3">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-xs uppercase tracking-widest text-terracotta font-medium">${product.categoryLabel}</span>
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${stockMeta.badgeClass}">
-                <span class="w-1.5 h-1.5 rounded-full ${stockMeta.dotClass}"></span>
-                ${stockMeta.label}
-              </span>
-            </div>
-            <h3 class="font-serif text-3xl text-espresso">${product.name}</h3>
-            <p class="text-xl font-medium text-espresso">${formatPrice(product.priceTND)}</p>
-            <p class="text-sm text-taupe leading-relaxed font-light pt-2">${product.description}</p>
-            ${product.materials ? `
-              <p class="text-xs text-espresso/90 bg-sand/70 px-3.5 py-2 rounded-xl border border-espresso/5">
-                <span class="font-semibold">Beads & Materials:</span> ${product.materials}
-              </p>
-            ` : ''}
-            <ul class="text-xs text-taupe space-y-1.5 pt-3 border-t border-espresso/10">
-              <li>• Handmade to order in our studio</li>
-              <li>• Includes linen storage pouch & thank-you card</li>
-              <li>• Adjustable sizing for comfortable fit</li>
-            </ul>
-          </div>
-          ${isOutOfStock ? `
-            <button
-              type="button"
-              disabled
-              class="w-full py-3.5 rounded-full bg-sand text-taupe text-sm font-medium cursor-not-allowed"
-            >
-              En rupture de stock
-            </button>
-          ` : `
-            <button
-              onclick="addToBag('${product.id}'); closeQuickView();"
-              class="w-full py-3.5 rounded-full bg-espresso text-cream text-sm font-medium hover:bg-terracotta transition"
-            >
-              Add to Bag — ${formatPrice(product.priceTND)}
-            </button>
-          `}
-        </div>
-      `;
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeQuickView() {
-      const modal = document.getElementById('quick-view-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    document.getElementById('quick-view-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'quick-view-modal') closeQuickView();
-    });
-
-    const categoryLabelMap = {
-      'necklaces': 'Short Necklace',
-      'rings': 'Beaded Rings',
-      'twin-sets': 'Twin Set',
-      'bracelets': 'Charm Bracelet'
-    };
-
-    function openAddModelModal() {
-      if (!isAdminAuthenticated || !getStoredAdminCreds()) {
-        pendingActionAfterLogin = 'openAddModel';
-        openAdminModal();
-        return;
-      }
-      document.getElementById('editing-model-id').value = '';
-      document.getElementById('add-model-form').reset();
-      document.getElementById('model-price-input').value = 38;
-      document.getElementById('model-stock-status-input').value = 'in-stock';
-      draftModelImage = studioPresets.blush;
-      document.getElementById('uploaded-file-label').textContent = 'Supports JPG, PNG, WebP from your phone or computer';
-      document.getElementById('studio-modal-kicker').textContent = 'Atelier Catalog Manager';
-      document.getElementById('studio-modal-title').textContent = 'Add a New Model to Aure';
-      document.getElementById('studio-submit-btn').textContent = 'Publish Model to Collection';
-
-      const modal = document.getElementById('add-model-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      updateNewModelPreview();
-    }
-
-    function openEditModelModal(modelId) {
-      if (!isAdminAuthenticated || !getStoredAdminCreds()) {
-        openAdminModal();
-        return;
-      }
-      const model = products.find(p => p.id === modelId);
-      if (!model) return;
-
-      document.getElementById('editing-model-id').value = model.id;
-      document.getElementById('model-name-input').value = model.name;
-      document.getElementById('model-price-input').value = model.priceTND;
-      document.getElementById('model-category-input').value = model.category;
-      document.getElementById('model-stock-status-input').value = model.stockStatus || 'in-stock';
-
-      const badgeSelect = document.getElementById('model-badge-input');
-      const existingBadgeOption = Array.from(badgeSelect.options).some(opt => opt.value === (model.badge || ''));
-      if (!existingBadgeOption && model.badge) {
-        const opt = document.createElement('option');
-        opt.value = model.badge;
-        opt.textContent = model.badge;
-        badgeSelect.appendChild(opt);
-      }
-      badgeSelect.value = model.badge || '';
-
-      document.getElementById('model-materials-input').value = model.materials || '';
-      document.getElementById('model-desc-input').value = model.description || '';
-      draftModelImage = model.image || studioPresets.blush;
-      document.getElementById('model-image-url').value = model.image && model.image.startsWith('http') ? model.image : '';
-      document.getElementById('uploaded-file-label').textContent = 'Current model photo loaded (upload or paste URL to replace)';
-
-      document.getElementById('studio-modal-kicker').textContent = 'Modify Catalog Piece';
-      document.getElementById('studio-modal-title').textContent = `Edit "${model.name}"`;
-      document.getElementById('studio-submit-btn').textContent = 'Save Model Changes';
-
-      const modal = document.getElementById('add-model-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      updateNewModelPreview();
-    }
-
-    function closeAddModelModal() {
-      const modal = document.getElementById('add-model-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    document.getElementById('add-model-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'add-model-modal') closeAddModelModal();
-    });
-
-    const dropZone = document.getElementById('photo-drop-zone');
-    if (dropZone) {
-      dropZone.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        dropZone.classList.add('border-terracotta', 'bg-blush/30');
-      });
-      dropZone.addEventListener('dragleave', () => {
-        dropZone.classList.remove('border-terracotta', 'bg-blush/30');
-      });
-      dropZone.addEventListener('drop', (e) => {
-        e.preventDefault();
-        dropZone.classList.remove('border-terracotta', 'bg-blush/30');
-        const file = e.dataTransfer.files && e.dataTransfer.files[0];
-        if (file && file.type.startsWith('image/')) {
-          readModelImageFile(file);
-        }
-      });
-    }
-
-    function handleModelPhotoFile(event) {
-      const file = event.target.files && event.target.files[0];
-      if (file) readModelImageFile(file);
-    }
-
-    function readModelImageFile(file) {
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        compressImageDataUrl(e.target.result, 720, 0.72, (compressedUrl) => {
-          draftModelImage = compressedUrl;
-          document.getElementById('uploaded-file-label').textContent = `Selected: ${file.name} (optimized for cloud sync)`;
-          document.getElementById('model-image-url').value = '';
-          updateNewModelPreview();
-        });
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function compressImageDataUrl(dataUrl, maxDim, quality, callback) {
-      const img = new Image();
-      img.onload = function () {
-        let { width, height } = img;
-        if (width > maxDim || height > maxDim) {
-          if (width > height) {
-            height = Math.round((height * maxDim) / width);
-            width = maxDim;
-          } else {
-            width = Math.round((width * maxDim) / height);
-            height = maxDim;
-          }
-        }
-        const canvas = document.createElement('canvas');
-        canvas.width = width;
-        canvas.height = height;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, width, height);
-        try {
-          callback(canvas.toDataURL('image/jpeg', quality));
-        } catch (err) {
-          callback(dataUrl);
-        }
-      };
-      img.onerror = function () {
-        callback(dataUrl);
-      };
-      img.src = dataUrl;
-    }
-
-    function exportCatalogJson() {
-      if (!isAdminAuthenticated) return;
-      const blob = new Blob([JSON.stringify(products, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'aure-catalogue.json';
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Catalogue exporté en JSON');
-    }
-
-    async function importCatalogJson(event) {
-      if (!isAdminAuthenticated) return;
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async function (e) {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            products = parsed;
-            saveCatalogToStorage();
-            renderProducts();
-            renderAdminModalBody();
-            showToast('Catalogue importé et synchronisé');
-            if (window.cloudStore) {
-              try {
-                await window.cloudStore.resetToDefaultProducts(parsed);
-              } catch (err) {
-                console.warn("Firestore import sync fallback:", err);
-              }
-            }
-          } else {
-            showToast('Fichier JSON invalide');
-          }
-        } catch (err) {
-          showToast('Erreur lors de la lecture du JSON');
-        }
-      };
-      reader.readAsText(file);
-      event.target.value = '';
-    }
-
-    function handleModelImageUrl(event) {
-      const url = event.target.value.trim();
-      if (url) {
-        draftModelImage = url;
-        document.getElementById('uploaded-file-label').textContent = 'Using custom image URL';
-      } else {
-        draftModelImage = studioPresets.blush;
-      }
-      updateNewModelPreview();
-    }
-
-    function selectStudioPreset(presetKey) {
-      draftModelImage = studioPresets[presetKey] || studioPresets.blush;
-      document.getElementById('model-image-url').value = '';
-      document.getElementById('uploaded-file-label').textContent = 'Using Aure studio preset swatch';
-      updateNewModelPreview();
-    }
-
-    function updateNewModelPreview() {
-      const name = document.getElementById('model-name-input').value.trim() || "Perle d'Été Necklace";
-      const price = parseInt(document.getElementById('model-price-input').value, 10) || 38;
-      const categoryKey = document.getElementById('model-category-input').value;
-      const categoryLabel = categoryLabelMap[categoryKey] || 'Short Necklace';
-      const badge = document.getElementById('model-badge-input').value;
-      const stockStatus = document.getElementById('model-stock-status-input').value || 'in-stock';
-      const stockMeta = getStockMeta(stockStatus);
-      const isOutOfStock = stockStatus === 'out-of-stock';
-
-      const previewContainer = document.getElementById('new-model-live-preview');
-      previewContainer.innerHTML = `
-        <article class="bg-white rounded-3xl overflow-hidden border border-espresso/10 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="relative aspect-[4/5] bg-sand overflow-hidden">
-              <img
-                src="${draftModelImage}"
-                onerror="this.src='${studioPresets.blush}'"
-                alt="${name}"
-                class="w-full h-full object-cover"
-              />
-              <div class="absolute top-3.5 left-3.5 flex flex-col gap-1.5 items-start">
-                ${badge ? `
-                  <span class="bg-cream/90 backdrop-blur-xs text-espresso text-[11px] font-medium px-3 py-1 rounded-full">
-                    ${badge}
-                  </span>
-                ` : ''}
-                <span class="inline-flex items-center gap-1.5 backdrop-blur-xs text-[10px] font-semibold px-2.5 py-1 rounded-full ${stockMeta.badgeClass}">
-                  <span class="w-1.5 h-1.5 rounded-full ${stockMeta.dotClass}"></span>
-                  ${stockMeta.label}
-                </span>
+              </div>
+              <div class="p-5 pb-3">
+                <p class="text-[10px] uppercase tracking-[0.22em] text-[#7A7267] mb-1">${escapeHtml(p.category)}</p>
+                <h3 class="font-editorial text-2xl text-[#1C1B19] leading-snug">${escapeHtml(p.name)}</h3>
               </div>
             </div>
-            <div class="p-5 pb-2">
-              <p class="text-[11px] uppercase tracking-widest text-taupe">${categoryLabel}</p>
-              <h4 class="font-serif text-xl font-medium text-espresso mt-1">${name}</h4>
+
+            <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-2">
+              <span class="text-base font-medium text-[#1C1B19]">${Number(p.price)} DT</span>
+              <button
+                data-add-id="${escapeHtml(p.id)}"
+                ${isOut ? "disabled" : ""}
+                class="px-4 py-2 rounded-full text-xs tracking-wide transition ${
+                  isOut
+                    ? "bg-[#F3EFEA] text-[#7A7267]/60 cursor-not-allowed"
+                    : "border border-[#1C1B19]/20 text-[#1C1B19] hover:bg-[#1C1B19] hover:text-[#FAF8F5]"
+                }">
+                ${isOut ? "Indisponible" : "+ Add to Bag"}
+              </button>
             </div>
-          </div>
-          <div class="px-5 pb-5 pt-2 flex items-center justify-between">
-            <span class="font-medium text-base text-espresso">${formatPrice(price)}</span>
-            ${isOutOfStock ? `
-              <span class="px-3.5 py-2 rounded-full bg-sand/70 text-taupe text-xs font-medium">
-                Rupture
-              </span>
-            ` : `
-              <span class="px-4 py-2 rounded-full bg-sand text-espresso text-xs font-medium">
-                + Add to Bag
-              </span>
-            `}
-          </div>
-        </article>
-      `;
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-add-id]").forEach(btn => {
+        btn.addEventListener("click", () => addToCart(btn.getAttribute("data-add-id")));
+      });
     }
 
-    async function handleSaveNewModel(event) {
-      event.preventDefault();
-      if (!isAdminAuthenticated || !getStoredAdminCreds()) {
-        closeAddModelModal();
-        openAdminModal();
-        return;
-      }
-      const editingId = document.getElementById('editing-model-id').value.trim();
-      const name = document.getElementById('model-name-input').value.trim();
-      const priceTND = Math.max(1, parseInt(document.getElementById('model-price-input').value, 10) || 38);
-      const category = document.getElementById('model-category-input').value;
-      const categoryLabel = categoryLabelMap[category] || 'Accessory';
-      const badge = document.getElementById('model-badge-input').value;
-      const stockStatus = document.getElementById('model-stock-status-input').value || 'in-stock';
-      const materials = document.getElementById('model-materials-input').value.trim();
-      const rawDesc = document.getElementById('model-desc-input').value.trim();
-      const description = rawDesc || 'Handcrafted to order in the Aure studio using luminous beads and tarnish-resistant findings.';
+    function renderAdminModels() {
+      const list = document.getElementById("adminModelsList");
+      document.getElementById("adminModelsCount").textContent = products.length;
 
-      if (editingId) {
-        const idx = products.findIndex(p => p.id === editingId);
-        let updatedModel = null;
-        if (idx !== -1) {
-          updatedModel = {
-            ...products[idx],
-            name,
-            category,
-            categoryLabel,
-            priceTND,
-            badge,
-            stockStatus,
-            materials,
-            image: draftModelImage,
-            description
-          };
-          products[idx] = updatedModel;
-        }
-        saveCatalogToStorage();
-        renderProducts();
-        closeAddModelModal();
-        showToast(`"${name}" updated & synced`);
-        if (updatedModel && window.cloudStore) {
+      list.innerHTML = products.map(p => `
+        <div class="bg-white p-4 rounded-2xl border border-[#1C1B19]/10 flex items-center gap-4">
+          <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" class="w-16 h-20 rounded-xl object-cover bg-[#F3EFEA] shrink-0" />
+          <div class="flex-1 min-w-0">
+            <p class="text-[10px] uppercase tracking-[0.18em] text-[#7A7267]">${escapeHtml(p.category)}</p>
+            <h5 class="font-editorial text-xl text-[#1C1B19] truncate">${escapeHtml(p.name)}</h5>
+            <p class="text-xs font-medium text-[#1C1B19] mb-1.5">${Number(p.price)} DT</p>
+            <select data-stock-id="${escapeHtml(p.id)}" class="text-xs px-2.5 py-1 rounded-lg border border-[#1C1B19]/15 bg-[#FAF8F5]">
+              <option value="in_stock" ${p.stock === "in_stock" ? "selected" : ""}>En stock</option>
+              <option value="out_of_stock" ${p.stock === "out_of_stock" ? "selected" : ""}>En rupture de stock</option>
+              <option value="on_request" ${p.stock === "on_request" ? "selected" : ""}>Sur commande</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-2">
+            <button data-edit-id="${escapeHtml(p.id)}" class="px-3 py-1.5 rounded-full border border-[#1C1B19]/20 text-[11px] hover:bg-[#F3EFEA]">Modifier</button>
+            <button data-del-id="${escapeHtml(p.id)}" class="px-3 py-1.5 rounded-full border border-red-200 text-red-600 text-[11px] hover:bg-red-50">Supprimer</button>
+          </div>
+        </div>
+      `).join("");
+
+      list.querySelectorAll("[data-stock-id]").forEach(sel => {
+        sel.addEventListener("change", async () => {
+          const id = sel.getAttribute("data-stock-id");
           try {
-            await window.cloudStore.saveProduct(updatedModel);
+            await updateDoc(doc(db, "products", id), { stock: sel.value });
+            showToast("Disponibilité mise à jour");
           } catch (err) {
-            console.warn("Firestore update fallback:", err);
+            showToast("Erreur : connectez-vous en Admin");
           }
-        }
-        return;
-      }
+        });
+      });
 
-      const newModel = {
-        id: `custom-model-${Date.now()}`,
-        name,
-        category,
-        categoryLabel,
-        priceTND,
-        badge,
-        stockStatus,
-        materials,
-        image: draftModelImage,
-        fallback: studioPresets.blush,
-        description,
-        sortOrder: products.length + 1,
-        isCustom: true
-      };
+      list.querySelectorAll("[data-edit-id]").forEach(btn => {
+        btn.addEventListener("click", () => startEditProduct(btn.getAttribute("data-edit-id")));
+      });
 
-      products.push(newModel);
-      saveCatalogToStorage();
-
-      document.getElementById('add-model-form').reset();
-      document.getElementById('editing-model-id').value = '';
-      document.getElementById('model-stock-status-input').value = 'in-stock';
-      draftModelImage = studioPresets.blush;
-      document.getElementById('uploaded-file-label').textContent = 'Supports JPG, PNG, WebP from your phone or computer';
-
-      renderProducts();
-      closeAddModelModal();
-      showToast(`"${name}" published to Aure catalog`);
-      document.getElementById('collection').scrollIntoView({ behavior: 'smooth' });
-
-      if (window.cloudStore) {
-        try {
-          await window.cloudStore.saveProduct(newModel);
-        } catch (err) {
-          console.warn("Firestore save fallback:", err);
-        }
-      }
+      list.querySelectorAll("[data-del-id]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const id = btn.getAttribute("data-del-id");
+          if (!confirm("Supprimer ce modèle du catalogue ?")) return;
+          try {
+            await deleteDoc(doc(db, "products", id));
+            showToast("Modèle supprimé");
+          } catch (err) {
+            showToast("Suppression refusée (droits Admin requis)");
+          }
+        });
+      });
     }
 
-    async function deleteModel(modelId) {
-      if (!isAdminAuthenticated) {
-        openAdminModal();
+    function renderAdminOrders() {
+      const container = document.getElementById("adminOrdersList");
+      document.getElementById("ordersCountTab").textContent = orders.length;
+
+      if (!orders.length) {
+        container.innerHTML = `<p class="text-sm text-[#7A7267] text-center py-8">Aucune commande reçue pour le moment.</p>`;
         return;
       }
-      const target = products.find(m => m.id === modelId);
-      products = products.filter(m => m.id !== modelId);
-      saveCatalogToStorage();
-      renderProducts();
-      if (!document.getElementById('admin-auth-modal').classList.contains('hidden')) {
-        renderAdminModalBody();
-      }
-      showToast(target ? `"${target.name}" deleted` : 'Model removed');
-      if (window.cloudStore) {
-        try {
-          await window.cloudStore.deleteProduct(modelId);
-        } catch (err) {
-          console.warn("Firestore delete fallback:", err);
-        }
-      }
+
+      container.innerHTML = orders.map(o => {
+        const itemsHtml = (o.items || []).map(it =>
+          `<li>${escapeHtml(it.qty)} × ${escapeHtml(it.name)} (${Number(it.price)} DT)</li>`
+        ).join("");
+        return `
+          <div class="bg-white p-5 rounded-2xl border border-[#1C1B19]/10 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1C1B19]/8 pb-3">
+              <div>
+                <h5 class="font-medium text-base text-[#1C1B19]">${escapeHtml(o.customerName)} — ${escapeHtml(o.phone)}</h5>
+                <p class="text-xs text-[#7A7267]">${escapeHtml(o.address)}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="font-medium text-sm px-3 py-1 rounded-full bg-[#F3EFEA]">${Number(o.total)} DT</span>
+                <button data-del-order="${escapeHtml(o.id)}" class="px-3 py-1 rounded-full border border-red-200 text-red-600 text-xs hover:bg-red-50">Supprimer</button>
+              </div>
+            </div>
+            <ul class="text-xs text-[#1C1B19] list-disc pl-5 space-y-1">${itemsHtml}</ul>
+            ${o.note ? `<p class="text-xs text-[#7A7267] italic">Note : ${escapeHtml(o.note)}</p>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-del-order]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const id = btn.getAttribute("data-del-order");
+          if (!confirm("Supprimer cette commande ?")) return;
+          try {
+            await deleteDoc(doc(db, "orders", id));
+            showToast("Commande supprimée");
+          } catch (err) {
+            showToast("Erreur lors de la suppression");
+          }
+        });
+      });
     }
 
-    async function resetCustomModels() {
-      if (!isAdminAuthenticated) {
-        openAdminModal();
-        return;
-      }
-      products = defaultProducts.map((p, idx) => ({ ...p, sortOrder: idx + 1 }));
-      saveCatalogToStorage();
-      renderProducts();
-      closeAddModelModal();
-      if (!document.getElementById('admin-auth-modal').classList.contains('hidden')) {
-        renderAdminModalBody();
-      }
-      showToast('Catalog reset to default Aure collection');
-      if (window.cloudStore) {
-        try {
-          await window.cloudStore.resetToDefaultProducts(defaultProducts);
-        } catch (err) {
-          console.warn("Firestore reset fallback:", err);
-        }
-      }
+    // Cart management
+    function saveCart() {
+      localStorage.setItem("aure_cart", JSON.stringify(cart));
+      updateCartUI();
     }
 
-    // --- Shopping Bag & Checkout Logic ---
-    function addToBag(productId) {
-      const product = products.find(p => p.id === productId);
-      if (!product) return;
-      if ((product.stockStatus || 'in-stock') === 'out-of-stock') {
-        showToast(`${product.name} est en rupture de stock`);
-        return;
-      }
-
-      const existing = cart.find(item => item.id === productId);
+    function addToCart(productId) {
+      const prod = products.find(p => p.id === productId);
+      if (!prod || prod.stock === "out_of_stock") return;
+      const existing = cart.find(c => c.id === productId);
       if (existing) {
         existing.qty += 1;
       } else {
-        cart.push({
-          id: product.id,
-          name: product.name,
-          details: product.categoryLabel,
-          priceTND: product.priceTND,
-          image: product.image,
-          qty: 1
+        cart.push({ id: prod.id, name: prod.name, price: Number(prod.price), image: prod.image, qty: 1 });
+      }
+      saveCart();
+      showToast(`${prod.name} ajouté au panier`);
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cartCountBadge").textContent = totalQty;
+
+      const list = document.getElementById("cartItemsList");
+      const form = document.getElementById("checkoutForm");
+
+      if (!cart.length) {
+        list.innerHTML = `<p class="text-sm text-[#7A7267] py-10 text-center">Votre panier est vide.</p>`;
+        form.classList.add("hidden");
+        return;
+      }
+
+      form.classList.remove("hidden");
+      let total = 0;
+
+      list.innerHTML = cart.map((item, idx) => {
+        total += item.price * item.qty;
+        return `
+          <div class="flex items-center gap-3.5 bg-white p-3 rounded-2xl border border-[#1C1B19]/8">
+            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" class="w-14 h-16 rounded-xl object-cover bg-[#F3EFEA]" />
+            <div class="flex-1 min-w-0">
+              <p class="font-editorial text-lg text-[#1C1B19] truncate">${escapeHtml(item.name)}</p>
+              <p class="text-xs text-[#7A7267]">${item.price} DT</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button data-qty-dec="${idx}" class="w-7 h-7 rounded-full border border-[#1C1B19]/15 text-xs">-</button>
+              <span class="text-xs font-medium w-4 text-center">${item.qty}</span>
+              <button data-qty-inc="${idx}" class="w-7 h-7 rounded-full border border-[#1C1B19]/15 text-xs">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("cartTotalDisplay").textContent = `${total} DT`;
+
+      list.querySelectorAll("[data-qty-dec]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-qty-dec"));
+          if (cart[i].qty > 1) cart[i].qty -= 1;
+          else cart.splice(i, 1);
+          saveCart();
         });
-      }
+      });
 
-      updateBagBadge();
-      showToast(`${product.name} added to bag`);
-    }
-
-    function updateItemQty(index, delta) {
-      cart[index].qty += delta;
-      if (cart[index].qty <= 0) {
-        cart.splice(index, 1);
-      }
-      updateBagBadge();
-      renderBagDrawer();
-    }
-
-    function updateBagBadge() {
-      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById('bag-count-badge').textContent = totalItems;
-      document.getElementById('drawer-item-subtitle').textContent =
-        `${totalItems} ${totalItems === 1 ? 'piece' : 'pieces'} selected`;
-    }
-
-    function openBagDrawer() {
-      drawerView = 'cart';
-      renderBagDrawer();
-      const overlay = document.getElementById('bag-drawer-overlay');
-      const drawer = document.getElementById('bag-drawer');
-      overlay.classList.remove('hidden');
-      requestAnimationFrame(() => {
-        drawer.classList.remove('translate-x-full');
+      list.querySelectorAll("[data-qty-inc]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-qty-inc"));
+          cart[i].qty += 1;
+          saveCart();
+        });
       });
     }
 
-    function closeBagDrawer() {
-      const overlay = document.getElementById('bag-drawer-overlay');
-      const drawer = document.getElementById('bag-drawer');
-      drawer.classList.add('translate-x-full');
-      setTimeout(() => {
-        overlay.classList.add('hidden');
-      }, 300);
+    // Image compression helper (keeps Firestore docs light & fast)
+    function compressImageFile(file, maxWidth = 800, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
     }
 
-    document.getElementById('open-bag-btn').addEventListener('click', openBagDrawer);
-    document.getElementById('close-bag-btn').addEventListener('click', closeBagDrawer);
-    document.getElementById('bag-drawer-overlay').addEventListener('click', (e) => {
-      if (e.target.id === 'bag-drawer-overlay') closeBagDrawer();
-    });
-
-    function renderBagDrawer() {
-      const body = document.getElementById('bag-drawer-body');
-      const footer = document.getElementById('bag-drawer-footer');
-      const subtotalTND = cart.reduce((sum, item) => sum + item.priceTND * item.qty, 0);
-      const shippingTND = subtotalTND >= 80 || subtotalTND === 0 ? 0 : 7;
-      const totalTND = subtotalTND + shippingTND;
-
-      if (drawerView === 'success') {
-        body.innerHTML = `
-          <div class="h-full flex flex-col items-center justify-center text-center py-10 space-y-4">
-            <div class="w-16 h-16 rounded-full bg-sage flex items-center justify-center text-2xl text-espresso">✓</div>
-            <h4 class="font-serif text-3xl text-espresso">Thank you for your order!</h4>
-            <p class="text-sm text-taupe max-w-xs leading-relaxed">
-              We have received your Aure order and started hand-stringing your pieces. You will receive an SMS confirmation before courier dispatch.
-            </p>
-            <div class="p-4 rounded-2xl bg-sand/70 text-xs text-espresso w-full max-w-xs">
-              Payment Method: <span class="font-semibold">Cash on Delivery</span>
-            </div>
-          </div>
-        `;
-        footer.innerHTML = `
-          <button onclick="closeBagDrawer()" class="w-full py-3.5 rounded-full bg-espresso text-cream text-sm font-medium">
-            Continue Browsing
-          </button>
-        `;
-        return;
-      }
-
-      if (cart.length === 0) {
-        body.innerHTML = `
-          <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-4">
-            <p class="font-serif text-2xl text-espresso">Your jewelry bag is empty</p>
-            <p class="text-xs text-taupe max-w-xs">Explore our handmade beaded rings, chokers, and twin sets.</p>
-          </div>
-        `;
-        footer.innerHTML = `
-          <button onclick="closeBagDrawer()" class="w-full py-3.5 rounded-full bg-espresso text-cream text-sm font-medium">
-            Explore Collection
-          </button>
-        `;
-        return;
-      }
-
-      if (drawerView === 'checkout') {
-        body.innerHTML = `
-          <form id="checkout-form" onsubmit="submitOrder(event)" class="space-y-4">
-            <button type="button" onclick="drawerView='cart'; renderBagDrawer();" class="text-xs text-taupe hover:text-espresso flex items-center gap-1">
-              ← Back to Bag
-            </button>
-            <h4 class="font-serif text-2xl text-espresso">Delivery Details</h4>
-
-            <div>
-              <label class="block text-xs text-taupe mb-1">Full Name *</label>
-              <input id="checkout-name" required type="text" placeholder="Salma Ben Ali" class="w-full px-4 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-espresso" />
-            </div>
-
-            <div>
-              <label class="block text-xs text-taupe mb-1">Phone Number (for courier) *</label>
-              <input id="checkout-phone" required type="tel" placeholder="+216 20 000 000" class="w-full px-4 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-espresso" />
-            </div>
-
-            <div>
-              <label class="block text-xs text-taupe mb-1">City & Delivery Address *</label>
-              <input id="checkout-address" required type="text" placeholder="La Marsa, Tunis" class="w-full px-4 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-espresso" />
-            </div>
-
-            <div>
-              <label class="block text-xs text-taupe mb-1">Gift Note (Optional for thank-you card)</label>
-              <textarea id="checkout-note" rows="2" placeholder="Write a sweet message to include in the box..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-espresso"></textarea>
-            </div>
-
-            <div class="p-3.5 rounded-2xl bg-blush/50 border border-espresso/10 flex items-center justify-between">
-              <div>
-                <p class="text-xs font-semibold text-espresso">Cash on Delivery (COD)</p>
-                <p class="text-[11px] text-taupe">Pay in cash upon receiving your parcel</p>
-              </div>
-              <span class="w-4 h-4 rounded-full bg-espresso inline-block"></span>
-            </div>
-          </form>
-        `;
-
-        footer.innerHTML = `
-          <div class="flex items-center justify-between text-sm font-medium">
-            <span>Total to Pay on Delivery</span>
-            <span class="font-serif text-2xl">${formatPrice(totalTND)}</span>
-          </div>
-          <button type="submit" form="checkout-form" class="w-full py-3.5 rounded-full bg-espresso text-cream text-sm font-medium hover:bg-terracotta transition">
-            Confirm Order
-          </button>
-        `;
-        return;
-      }
-
-      body.innerHTML = cart.map((item, idx) => `
-        <div class="flex gap-4 bg-white p-3.5 rounded-2xl border border-espresso/5 items-center">
-          <img src="${item.image}" alt="${item.name}" class="w-16 h-20 rounded-xl object-cover bg-sand shrink-0" />
-          <div class="flex-1 min-w-0">
-            <h4 class="font-serif text-lg text-espresso truncate">${item.name}</h4>
-            <p class="text-[11px] text-taupe truncate">${item.details}</p>
-            <p class="text-xs font-semibold text-espresso mt-1">${formatPrice(item.priceTND)}</p>
-          </div>
-          <div class="flex items-center gap-2 bg-sand rounded-full px-2.5 py-1">
-            <button onclick="updateItemQty(${idx}, -1)" class="text-xs font-bold px-1 hover:text-terracotta">−</button>
-            <span class="text-xs font-medium">${item.qty}</span>
-            <button onclick="updateItemQty(${idx}, 1)" class="text-xs font-bold px-1 hover:text-terracotta">+</button>
-          </div>
-        </div>
-      `).join('');
-
-      footer.innerHTML = `
-        <div class="space-y-1.5 text-xs">
-          <div class="flex justify-between text-taupe">
-            <span>Subtotal</span>
-            <span>${formatPrice(subtotalTND)}</span>
-          </div>
-          <div class="flex justify-between text-taupe">
-            <span>Local Delivery ${subtotalTND >= 80 ? '(Free over 80 DT)' : ''}</span>
-            <span>${shippingTND === 0 ? 'Complimentary' : formatPrice(shippingTND)}</span>
-          </div>
-          <div class="flex justify-between text-base font-medium text-espresso pt-2 border-t border-espresso/10">
-            <span>Estimated Total</span>
-            <span class="font-serif text-2xl">${formatPrice(totalTND)}</span>
-          </div>
-        </div>
-        <button onclick="drawerView='checkout'; renderBagDrawer();" class="w-full py-3.5 rounded-full bg-espresso text-cream text-sm font-medium hover:bg-terracotta transition">
-          Proceed to Checkout (COD)
-        </button>
-      `;
+    // Edit Product Form
+    function startEditProduct(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById("editProductId").value = p.id;
+      document.getElementById("prodName").value = p.name;
+      document.getElementById("prodCategory").value = p.category;
+      document.getElementById("prodPrice").value = p.price;
+      document.getElementById("prodStock").value = p.stock || "in_stock";
+      document.getElementById("prodImageUrl").value = p.image.startsWith("http") ? p.image : "";
+      document.getElementById("prodImageFile").value = "";
+      document.getElementById("productFormTitle").textContent = "Modifier le modèle";
+      document.getElementById("cancelEditProductBtn").classList.remove("hidden");
     }
 
-    async function submitOrder(e) {
+    function resetProductForm() {
+      document.getElementById("productForm").reset();
+      document.getElementById("editProductId").value = "";
+      document.getElementById("productFormTitle").textContent = "Ajouter un nouveau modèle";
+      document.getElementById("cancelEditProductBtn").classList.add("hidden");
+    }
+
+    document.getElementById("cancelEditProductBtn").addEventListener("click", resetProductForm);
+
+    document.getElementById("productForm").addEventListener("submit", async e => {
       e.preventDefault();
-      const customerName = document.getElementById('checkout-name').value.trim();
-      const phone = document.getElementById('checkout-phone').value.trim();
-      const address = document.getElementById('checkout-address').value.trim();
-      const giftNote = document.getElementById('checkout-note').value.trim();
-
-      const subtotalTND = cart.reduce((sum, item) => sum + item.priceTND * item.qty, 0);
-      const shippingTND = subtotalTND >= 80 || subtotalTND === 0 ? 0 : 7;
-      const totalTND = subtotalTND + shippingTND;
-
-      const newOrder = {
-        id: String(Math.floor(1000 + Math.random() * 9000)),
-        customerName,
-        phone,
-        address,
-        giftNote,
-        items: cart.map(item => ({
-          name: item.name,
-          qty: item.qty,
-          priceTND: item.priceTND
-        })),
-        subtotalTND,
-        shippingTND,
-        totalTND,
-        status: 'Pending',
-        createdTimestamp: Date.now(),
-        createdAt: new Date().toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })
-      };
-
-      orders.unshift(newOrder);
-      saveOrdersToStorage();
-      updateAdminUIState();
-
-      if (window.cloudStore) {
-        try {
-          await window.cloudStore.createOrder(newOrder);
-        } catch (err) {
-          console.warn("Firestore order create fallback:", err);
-        }
+      if (!currentAdminUser) {
+        showToast("Session expirée. Reconnectez-vous.");
+        return;
       }
 
-      cart = [];
-      updateBagBadge();
-      drawerView = 'success';
-      renderBagDrawer();
-    }
+      const saveBtn = document.getElementById("saveProductBtn");
+      const statusEl = document.getElementById("productSaveStatus");
+      saveBtn.disabled = true;
+      statusEl.textContent = "Enregistrement sécurisé...";
 
-    function toggleMobileMenu() {
-      const menu = document.getElementById('mobile-menu');
-      menu.classList.toggle('hidden');
-    }
-    document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+      try {
+        const editId = document.getElementById("editProductId").value;
+        const name = document.getElementById("prodName").value.trim();
+        const category = document.getElementById("prodCategory").value;
+        const price = Number(document.getElementById("prodPrice").value);
+        const stock = document.getElementById("prodStock").value;
+        const fileInput = document.getElementById("prodImageFile");
+        const urlInput = document.getElementById("prodImageUrl").value.trim();
 
-    let toastTimeout;
-    function showToast(message) {
-      const toast = document.getElementById('toast-notification');
-      toast.textContent = message;
-      toast.classList.remove('opacity-0');
-      toast.classList.add('opacity-100');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.remove('opacity-100');
-        toast.classList.add('opacity-0');
-      }, 2400);
-    }
+        let image = urlInput;
+        if (fileInput.files && fileInput.files[0]) {
+          image = await compressImageFile(fileInput.files[0]);
+        } else if (!image && editId) {
+          const existing = products.find(p => p.id === editId);
+          image = existing ? existing.image : "";
+        }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      updateAdminUIState();
-      renderProducts();
-      updateBagBadge();
+        if (!image) {
+          image = "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80";
+        }
+
+        if (editId) {
+          await updateDoc(doc(db, "products", editId), { name, category, price, stock, image });
+          showToast("Modèle mis à jour !");
+        } else {
+          const newRef = doc(collection(db, "products"));
+          await setDoc(newRef, {
+            name,
+            category,
+            price,
+            stock,
+            image,
+            createdAt: Date.now()
+          });
+          showToast("Nouveau modèle ajouté !");
+        }
+
+        resetProductForm();
+      } catch (err) {
+        console.error(err);
+        showToast("Erreur Firestore : vérifiez vos règles de sécurité.");
+      } finally {
+        saveBtn.disabled = false;
+        statusEl.textContent = "";
+      }
     });
+
+    // Submit Customer Order
+    document.getElementById("checkoutForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!cart.length) return;
+
+      const btn = document.getElementById("submitOrderBtn");
+      btn.disabled = true;
+      btn.textContent = "Envoi en cours...";
+
+      try {
+        const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+        await addDoc(collection(db, "orders"), {
+          customerName: document.getElementById("custName").value.trim(),
+          phone: document.getElementById("custPhone").value.trim(),
+          address: document.getElementById("custAddress").value.trim(),
+          note: document.getElementById("custNote").value.trim(),
+          items: cart.map(({ id, name, price, qty }) => ({ id, name, price, qty })),
+          total,
+          createdAt: Date.now()
+        });
+
+        cart = [];
+        saveCart();
+        document.getElementById("checkoutForm").reset();
+        document.getElementById("cartDrawer").classList.add("hidden");
+        showToast("Commande confirmée ! Merci pour votre confiance.");
+      } catch (err) {
+        console.error(err);
+        showToast("Impossible d'envoyer la commande. Réessayez.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Confirmer la commande";
+      }
+    });
+
+    // Firebase Auth State Observer
+    onAuthStateChanged(auth, async user => {
+      currentAdminUser = user;
+      const topDashBtn = document.getElementById("openDashboardTopBtn");
+
+      if (user) {
+        topDashBtn.classList.remove("hidden");
+
+        // Seed default products only if Firestore collection is empty & admin is signed in
+        try {
+          const snap = await getDocs(collection(db, "products"));
+          if (snap.empty) {
+            for (const item of defaultProducts) {
+              const { id, ...data } = item;
+              await setDoc(doc(db, "products", id), data);
+            }
+          }
+        } catch (err) {
+          console.warn("Initialisation catalogue:", err);
+        }
+
+        // Listen to orders only when authenticated as Admin
+        if (ordersUnsubscribe) ordersUnsubscribe();
+        const ordersQ = query(collection(db, "orders"), orderBy("createdAt", "desc"));
+        ordersUnsubscribe = onSnapshot(ordersQ, snapshot => {
+          orders = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderAdminOrders();
+        });
+      } else {
+        topDashBtn.classList.add("hidden");
+        document.getElementById("adminDashboardModal").classList.add("hidden");
+        document.getElementById("adminDashboardModal").classList.remove("flex");
+        if (ordersUnsubscribe) {
+          ordersUnsubscribe();
+          ordersUnsubscribe = null;
+        }
+        orders = [];
+      }
+    });
+
+    // Real-time Products Listener (public read)
+    const productsQ = query(collection(db, "products"), orderBy("createdAt", "desc"));
+    onSnapshot(
+      productsQ,
+      snapshot => {
+        if (snapshot.empty) {
+          products = [...defaultProducts];
+        } else {
+          products = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        }
+        renderProducts();
+        renderAdminModels();
+      },
+      err => {
+        console.error("Erreur lecture produits:", err);
+        products = [...defaultProducts];
+        renderProducts();
+      }
+    );
+
+    // Admin Login Form (Firebase Auth + rate limiting)
+    document.getElementById("adminLoginForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const errEl = document.getElementById("loginErrorMsg");
+      const submitBtn = document.getElementById("adminLoginSubmitBtn");
+
+      if (Date.now() < lockUntil) {
+        const secs = Math.ceil((lockUntil - Date.now()) / 1000);
+        errEl.textContent = `Trop de tentatives. Réessayez dans ${secs}s.`;
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      let rawUser = document.getElementById("adminUserInput").value.trim();
+      const password = document.getElementById("adminPassInput").value;
+      const email = rawUser.includes("@") ? rawUser : DEFAULT_ADMIN_EMAIL;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Vérification...";
+      errEl.classList.add("hidden");
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        failedAttempts = 0;
+        document.getElementById("adminLoginForm").reset();
+        document.getElementById("adminLoginModal").classList.add("hidden");
+        document.getElementById("adminLoginModal").classList.remove("flex");
+        openDashboardModal();
+        showToast("Bienvenue dans l'espace Admin");
+      } catch (err) {
+        failedAttempts += 1;
+        if (failedAttempts >= 5) {
+          lockUntil = Date.now() + 30000;
+          errEl.textContent = "Accès bloqué 30 secondes après 5 échecs.";
+        } else {
+          errEl.textContent = "Identifiant ou mot de passe incorrect.";
+        }
+        errEl.classList.remove("hidden");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Se connecter";
+      }
+    });
+
+    // UI Controls & Modals
+    function openDashboardModal() {
+      const modal = document.getElementById("adminDashboardModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    document.getElementById("footerAdminBtn").addEventListener("click", () => {
+      if (currentAdminUser) {
+        openDashboardModal();
+      } else {
+        const modal = document.getElementById("adminLoginModal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+    });
+
+    document.getElementById("openDashboardTopBtn").addEventListener("click", openDashboardModal);
+
+    document.getElementById("closeLoginModalBtn").addEventListener("click", () => {
+      const modal = document.getElementById("adminLoginModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    });
+
+    document.getElementById("closeDashboardBtn").addEventListener("click", () => {
+      const modal = document.getElementById("adminDashboardModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    });
+
+    document.getElementById("adminLogoutBtn").addEventListener("click", async () => {
+      await signOut(auth);
+      showToast("Déconnecté");
+    });
+
+    // Dashboard Tabs
+    const tabModelsBtn = document.getElementById("tabModelsBtn");
+    const tabOrdersBtn = document.getElementById("tabOrdersBtn");
+    const modelsTabContent = document.getElementById("modelsTabContent");
+    const ordersTabContent = document.getElementById("ordersTabContent");
+
+    tabModelsBtn.addEventListener("click", () => {
+      modelsTabContent.classList.remove("hidden");
+      ordersTabContent.classList.add("hidden");
+      tabModelsBtn.classList.add("border-[#1C1B19]", "font-semibold", "text-[#1C1B19]");
+      tabModelsBtn.classList.remove("border-transparent", "text-[#7A7267]");
+      tabOrdersBtn.classList.remove("border-[#1C1B19]", "font-semibold", "text-[#1C1B19]");
+      tabOrdersBtn.classList.add("border-transparent", "text-[#7A7267]");
+    });
+
+    tabOrdersBtn.addEventListener("click", () => {
+      ordersTabContent.classList.remove("hidden");
+      modelsTabContent.classList.add("hidden");
+      tabOrdersBtn.classList.add("border-[#1C1B19]", "font-semibold", "text-[#1C1B19]");
+      tabOrdersBtn.classList.remove("border-transparent", "text-[#7A7267]");
+      tabModelsBtn.classList.remove("border-[#1C1B19]", "font-semibold", "text-[#1C1B19]");
+      tabModelsBtn.classList.add("border-transparent", "text-[#7A7267]");
+    });
+
+    // Cart Drawer Toggles
+    document.getElementById("openCartBtn").addEventListener("click", () => {
+      document.getElementById("cartDrawer").classList.remove("hidden");
+    });
+    document.getElementById("closeCartBtn").addEventListener("click", () => {
+      document.getElementById("cartDrawer").classList.add("hidden");
+    });
+    document.getElementById("cartBackdrop").addEventListener("click", () => {
+      document.getElementById("cartDrawer").classList.add("hidden");
+    });
+
+    // Category Filter Buttons
+    document.querySelectorAll(".cat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-btn").forEach(b => {
+          b.classList.remove("bg-[#1C1B19]", "text-[#FAF8F5]");
+          b.classList.add("border", "border-[#1C1B19]/15", "text-[#7A7267]");
+        });
+        btn.classList.add("bg-[#1C1B19]", "text-[#FAF8F5]");
+        btn.classList.remove("border", "border-[#1C1B19]/15", "text-[#7A7267]");
+        activeCategory = btn.getAttribute("data-cat");
+        renderProducts();
+      });
+    });
+
+    updateCartUI();
   </script>
 </body>
 </html>
