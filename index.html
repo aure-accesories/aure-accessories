@@ -724,8 +724,24 @@
     let products = loadCatalogFromStorage();
     let orders = loadOrdersFromStorage();
 
-    // --- Administrator State ---
-    let isAdminAuthenticated = sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
+    // --- Single Administrator One-Time Setup & Persistent Session State ---
+    function getStoredAdminCreds() {
+      try {
+        const raw = localStorage.getItem(ADMIN_CREDS_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // Once the single administrator User and MDP are set, keep the session active automatically
+    let isAdminAuthenticated = Boolean(getStoredAdminCreds());
+    if (isAdminAuthenticated) {
+      try {
+        localStorage.setItem(ADMIN_SESSION_KEY, 'true');
+      } catch (e) {}
+    }
+
     let pendingActionAfterLogin = null; // e.g., 'openAddModel'
     let activeAdminTab = 'orders'; // 'orders' | 'models' | 'security'
 
@@ -827,19 +843,19 @@
       const title = document.getElementById('admin-modal-title');
       const body = document.getElementById('admin-modal-body');
 
-      // Case 1: First-Time Setup (No Admin Account Exists Yet)
+      // Case 1: One-Time Setup (Enter User & MDP just once for the single administrator)
       if (!creds) {
         card.className = 'bg-cream rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-espresso/10 relative my-8 transition-all';
-        kicker.textContent = 'First-Time Setup';
-        title.textContent = 'Create Administrator Account';
+        kicker.textContent = 'One-Time Setup';
+        title.textContent = 'Set Administrator User & MDP';
         body.innerHTML = `
           <p class="text-xs text-taupe leading-relaxed">
-            Set up your private administrator <span class="font-semibold text-espresso">User</span> and <span class="font-semibold text-espresso">Password (MDP)</span> to receive customer orders and manage models on Aure.
+            Enter your single administrator <span class="font-semibold text-espresso">User</span> and <span class="font-semibold text-espresso">Password (MDP)</span> just once. Once saved, you stay signed in automatically to receive orders and manage models.
           </p>
           <form onsubmit="handleAdminSetup(event)" class="space-y-4">
             <div>
               <label for="setup-admin-user" class="block text-xs uppercase tracking-widest text-taupe font-semibold mb-1.5">
-                Username (User) *
+                Administrator User *
               </label>
               <input
                 id="setup-admin-user"
@@ -853,7 +869,7 @@
 
             <div>
               <label for="setup-admin-mdp" class="block text-xs uppercase tracking-widest text-taupe font-semibold mb-1.5">
-                Password (MDP) *
+                Administrator Password (MDP) *
               </label>
               <div class="relative">
                 <input
@@ -861,7 +877,7 @@
                   type="password"
                   required
                   minlength="4"
-                  placeholder="Choose a secure password"
+                  placeholder="Enter your password (MDP)"
                   class="w-full px-4 py-2.5 pr-16 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-espresso"
                 />
                 <button
@@ -874,52 +890,38 @@
               </div>
             </div>
 
-            <div>
-              <label for="setup-admin-mdp-confirm" class="block text-xs uppercase tracking-widest text-taupe font-semibold mb-1.5">
-                Confirm Password (MDP) *
-              </label>
-              <input
-                id="setup-admin-mdp-confirm"
-                type="password"
-                required
-                minlength="4"
-                placeholder="Re-enter your password"
-                class="w-full px-4 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-espresso"
-              />
-            </div>
-
             <p id="admin-auth-error" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 px-3.5 py-2 rounded-xl"></p>
 
             <button
               type="submit"
               class="w-full py-3.5 rounded-full bg-espresso text-cream text-sm font-medium hover:bg-terracotta transition shadow-sm"
             >
-              Save Credentials & Sign In
+              Save Once & Unlock Admin
             </button>
           </form>
         `;
         return;
       }
 
-      // Case 2: Administrator Account Exists, Not Currently Signed In
+      // Case 2: If temporarily locked in-session, allow quick one-click re-unlock or direct login
       if (!isAdminAuthenticated) {
         card.className = 'bg-cream rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-espresso/10 relative my-8 transition-all';
-        kicker.textContent = 'Restricted Atelier Access';
-        title.textContent = 'Administrator Login';
+        kicker.textContent = 'Administrator Session';
+        title.textContent = `Unlock Admin (${creds.username})`;
         body.innerHTML = `
           <p class="text-xs text-taupe leading-relaxed">
-            Sign in with your administrator <span class="font-semibold text-espresso">User</span> and <span class="font-semibold text-espresso">Password (MDP)</span> to view received orders and edit Aure models.
+            Your single administrator account <span class="font-semibold text-espresso">${creds.username}</span> is already configured. Re-enter your MDP or click below to resume your session.
           </p>
           <form onsubmit="handleAdminLogin(event)" class="space-y-4">
             <div>
               <label for="login-admin-user" class="block text-xs uppercase tracking-widest text-taupe font-semibold mb-1.5">
-                Username (User) *
+                Administrator User *
               </label>
               <input
                 id="login-admin-user"
                 type="text"
                 required
-                placeholder="Enter administrator username"
+                value="${creds.username}"
                 class="w-full px-4 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-espresso"
               />
             </div>
@@ -933,7 +935,7 @@
                   id="login-admin-mdp"
                   type="password"
                   required
-                  placeholder="Enter password (MDP)"
+                  value="${creds.mdp}"
                   class="w-full px-4 py-2.5 pr-16 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-espresso"
                 />
                 <button
@@ -952,7 +954,7 @@
               type="submit"
               class="w-full py-3.5 rounded-full bg-espresso text-cream text-sm font-medium hover:bg-terracotta transition shadow-sm"
             >
-              Sign In as Administrator
+              Unlock Admin Dashboard
             </button>
           </form>
         `;
@@ -1277,13 +1279,16 @@
 
     function completeAdminLoginSuccess(username) {
       isAdminAuthenticated = true;
-      sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
+      try {
+        localStorage.setItem(ADMIN_SESSION_KEY, 'true');
+        sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
+      } catch (e) {}
       updateAdminUIState();
       renderProducts();
 
       const nextAction = pendingActionAfterLogin;
       closeAdminModal();
-      showToast(`Signed in as Admin (${username})`);
+      showToast(`Admin ready (${username})`);
 
       if (nextAction === 'openAddModel') {
         openAddModelModal();
@@ -1294,7 +1299,6 @@
       event.preventDefault();
       const username = document.getElementById('setup-admin-user').value.trim();
       const mdp = document.getElementById('setup-admin-mdp').value;
-      const confirmMdp = document.getElementById('setup-admin-mdp-confirm').value;
 
       if (username.length < 3) {
         showAdminError('Username must be at least 3 characters.');
@@ -1302,10 +1306,6 @@
       }
       if (mdp.length < 4) {
         showAdminError('Password (MDP) must be at least 4 characters.');
-        return;
-      }
-      if (mdp !== confirmMdp) {
-        showAdminError('Passwords do not match. Please re-enter.');
         return;
       }
 
