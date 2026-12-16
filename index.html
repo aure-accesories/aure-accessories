@@ -367,8 +367,7 @@
       onSnapshot,
       getDocs,
       query,
-      orderBy,
-      serverTimestamp
+      orderBy
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -471,7 +470,6 @@
     let lockUntil = 0;
     let ordersUnsubscribe = null;
 
-    // Escape HTML to prevent XSS
     function escapeHtml(str) {
       return String(str ?? "")
         .replace(/&/g, "&amp;")
@@ -658,7 +656,6 @@
       });
     }
 
-    // Cart management
     function saveCart() {
       localStorage.setItem("aure_cart", JSON.stringify(cart));
       updateCartUI();
@@ -731,7 +728,6 @@
       });
     }
 
-    // Image compression helper (keeps Firestore docs light & fast)
     function compressImageFile(file, maxWidth = 800, quality = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -754,7 +750,6 @@
       });
     }
 
-    // Edit Product Form
     function startEditProduct(id) {
       const p = products.find(item => item.id === id);
       if (!p) return;
@@ -837,7 +832,6 @@
       }
     });
 
-    // Submit Customer Order
     document.getElementById("checkoutForm").addEventListener("submit", async e => {
       e.preventDefault();
       if (!cart.length) return;
@@ -872,7 +866,6 @@
       }
     });
 
-    // Firebase Auth State Observer
     onAuthStateChanged(auth, async user => {
       currentAdminUser = user;
       const topDashBtn = document.getElementById("openDashboardTopBtn");
@@ -880,7 +873,6 @@
       if (user) {
         topDashBtn.classList.remove("hidden");
 
-        // Seed default products only if Firestore collection is empty & admin is signed in
         try {
           const snap = await getDocs(collection(db, "products"));
           if (snap.empty) {
@@ -893,7 +885,6 @@
           console.warn("Initialisation catalogue:", err);
         }
 
-        // Listen to orders only when authenticated as Admin
         if (ordersUnsubscribe) ordersUnsubscribe();
         const ordersQ = query(collection(db, "orders"), orderBy("createdAt", "desc"));
         ordersUnsubscribe = onSnapshot(ordersQ, snapshot => {
@@ -912,7 +903,6 @@
       }
     });
 
-    // Real-time Products Listener (public read)
     const productsQ = query(collection(db, "products"), orderBy("createdAt", "desc"));
     onSnapshot(
       productsQ,
@@ -932,7 +922,6 @@
       }
     );
 
-    // Admin Login Form (Firebase Auth + rate limiting)
     document.getElementById("adminLoginForm").addEventListener("submit", async e => {
       e.preventDefault();
       const errEl = document.getElementById("loginErrorMsg");
@@ -945,7 +934,7 @@
         return;
       }
 
-      let rawUser = document.getElementById("adminUserInput").value.trim();
+      const rawUser = document.getElementById("adminUserInput").value.trim();
       const password = document.getElementById("adminPassInput").value;
       const email = rawUser.includes("@") ? rawUser : DEFAULT_ADMIN_EMAIL;
 
@@ -976,7 +965,6 @@
       }
     });
 
-    // UI Controls & Modals
     function openDashboardModal() {
       const modal = document.getElementById("adminDashboardModal");
       modal.classList.remove("hidden");
@@ -1012,7 +1000,6 @@
       showToast("Déconnecté");
     });
 
-    // Dashboard Tabs
     const tabModelsBtn = document.getElementById("tabModelsBtn");
     const tabOrdersBtn = document.getElementById("tabOrdersBtn");
     const modelsTabContent = document.getElementById("modelsTabContent");
@@ -1036,7 +1023,6 @@
       tabModelsBtn.classList.add("border-transparent", "text-[#7A7267]");
     });
 
-    // Cart Drawer Toggles
     document.getElementById("openCartBtn").addEventListener("click", () => {
       document.getElementById("cartDrawer").classList.remove("hidden");
     });
@@ -1047,7 +1033,6 @@
       document.getElementById("cartDrawer").classList.add("hidden");
     });
 
-    // Category Filter Buttons
     document.querySelectorAll(".cat-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".cat-btn").forEach(b => {
