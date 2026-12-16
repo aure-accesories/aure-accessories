@@ -1103,13 +1103,30 @@
         tabContentHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2">
             <p class="text-xs text-taupe">Modifiez l'état (En stock / Rupture / Sur commande), les détails ou supprimez n'importe quel modèle.</p>
-            <button
-              type="button"
-              onclick="resetCustomModels()"
-              class="text-xs text-taupe hover:text-espresso underline underline-offset-4"
-            >
-              Réinitialiser les 8 modèles par défaut
-            </button>
+            <div class="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onclick="exportCatalogJson()"
+                class="text-xs text-espresso hover:text-terracotta underline underline-offset-4"
+              >
+                Exporter JSON
+              </button>
+              <button
+                type="button"
+                onclick="document.getElementById('import-catalog-file').click()"
+                class="text-xs text-espresso hover:text-terracotta underline underline-offset-4"
+              >
+                Importer JSON
+              </button>
+              <input id="import-catalog-file" type="file" accept="application/json" onchange="importCatalogJson(event)" class="hidden" />
+              <button
+                type="button"
+                onclick="resetCustomModels()"
+                class="text-xs text-taupe hover:text-espresso underline underline-offset-4"
+              >
+                Réinitialiser les 8 modèles par défaut
+              </button>
+            </div>
           </div>
           <div class="space-y-3 max-h-[55vh] overflow-y-auto pr-1">
             ${products.map(model => {
@@ -1581,12 +1598,81 @@
     function readModelImageFile(file) {
       const reader = new FileReader();
       reader.onload = function (e) {
-        draftModelImage = e.target.result;
-        document.getElementById('uploaded-file-label').textContent = `Selected: ${file.name}`;
-        document.getElementById('model-image-url').value = '';
-        updateNewModelPreview();
+        compressImageDataUrl(e.target.result, 800, 0.78, (compressedUrl) => {
+          draftModelImage = compressedUrl;
+          document.getElementById('uploaded-file-label').textContent = `Selected: ${file.name} (optimized)`;
+          document.getElementById('model-image-url').value = '';
+          updateNewModelPreview();
+        });
       };
       reader.readAsDataURL(file);
+    }
+
+    function compressImageDataUrl(dataUrl, maxDim, quality, callback) {
+      const img = new Image();
+      img.onload = function () {
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          if (width > height) {
+            height = Math.round((height * maxDim) / width);
+            width = maxDim;
+          } else {
+            width = Math.round((width * maxDim) / height);
+            height = maxDim;
+          }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        try {
+          callback(canvas.toDataURL('image/jpeg', quality));
+        } catch (err) {
+          callback(dataUrl);
+        }
+      };
+      img.onerror = function () {
+        callback(dataUrl);
+      };
+      img.src = dataUrl;
+    }
+
+    function exportCatalogJson() {
+      if (!isAdminAuthenticated) return;
+      const blob = new Blob([JSON.stringify(products, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'aure-catalogue.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Catalogue exporté en JSON');
+    }
+
+    function importCatalogJson(event) {
+      if (!isAdminAuthenticated) return;
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            products = parsed;
+            saveCatalogToStorage();
+            renderProducts();
+            renderAdminModalBody();
+            showToast('Catalogue importé avec succès');
+          } else {
+            showToast('Fichier JSON invalide');
+          }
+        } catch (err) {
+          showToast('Erreur lors de la lecture du JSON');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
     }
 
     function handleModelImageUrl(event) {
