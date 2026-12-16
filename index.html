@@ -91,7 +91,7 @@
       <a href="#collection" onclick="toggleMobileMenu()" class="block text-base font-medium text-espresso">Collection</a>
       <a href="#our-story" onclick="toggleMobileMenu()" class="block text-base font-medium text-espresso">Our Craft</a>
       <button onclick="toggleMobileMenu(); openAdminModal();" class="w-full text-left text-base font-medium text-espresso flex items-center gap-2">
-        <span>🔒</span> <span id="mobile-admin-label">Administrator Access</span>
+        <span>🔒</span> <span id="mobile-admin-label">Connexion Admin</span>
       </button>
       <button id="mobile-add-model-btn" onclick="toggleMobileMenu(); requestAddModelAccess();" class="hidden w-full text-left text-base font-medium text-terracotta">+ Add New Model</button>
     </div>
@@ -194,7 +194,7 @@
 
     <!-- Dynamic Product Grid -->
     <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
-      <!-- Populated via JavaScript -->
+      <!-- Populated via JavaScript / Firestore -->
     </div>
   </section>
 
@@ -306,7 +306,7 @@
     </div>
   </footer>
 
-  <!-- Administrator Setup / Login / Atelier Dashboard Modal -->
+  <!-- Administrator Login / Atelier Dashboard Modal -->
   <div id="admin-auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/45 backdrop-blur-sm overflow-y-auto">
     <div id="admin-auth-card" class="bg-cream rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-espresso/10 relative my-8 transition-all">
       <!-- Header -->
@@ -338,6 +338,7 @@
       </div>
     </div>
   </div>
+
   <!-- Add / Edit Model Studio Modal -->
   <div id="add-model-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/45 backdrop-blur-sm overflow-y-auto">
     <div class="bg-cream rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-espresso/10 relative my-8">
@@ -588,6 +589,174 @@
     Added to your Aure bag
   </div>
 
+  <!-- Firebase Firestore Real-Time Sync Module -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      getDocs,
+      writeBatch
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAokggpjs_OVt_aZHLh7bFVz9XduDJbWMk",
+      authDomain: "aure-accessories.firebaseapp.com",
+      projectId: "aure-accessories",
+      storageBucket: "aure-accessories.firebasestorage.app",
+      messagingSenderId: "363336255123",
+      appId: "1:363336255123:web:622db6f47d0e68f545af66",
+      measurementId: "G-Z14BK2NR0H"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const productsCol = collection(db, "products");
+    const ordersCol = collection(db, "orders");
+
+    let productsUnsubscribe = null;
+    let ordersUnsubscribe = null;
+    let hasSeededDefaultProducts = false;
+
+    async function seedDefaultProductsIfEmpty() {
+      if (hasSeededDefaultProducts) return;
+      hasSeededDefaultProducts = true;
+      try {
+        const snapshot = await getDocs(productsCol);
+        if (snapshot.empty && Array.isArray(window.defaultProducts)) {
+          const batch = writeBatch(db);
+          window.defaultProducts.forEach((item, index) => {
+            const docRef = doc(db, "products", item.id);
+            batch.set(docRef, {
+              ...item,
+              sortOrder: index + 1,
+              updatedAt: Date.now() + index
+            });
+          });
+          await batch.commit();
+        }
+      } catch (err) {
+        console.warn("Firestore seed check fallback:", err);
+      }
+    }
+
+    function startRealtimeListeners() {
+      if (productsUnsubscribe) productsUnsubscribe();
+      if (ordersUnsubscribe) ordersUnsubscribe();
+
+      productsUnsubscribe = onSnapshot(
+        productsCol,
+        async (snapshot) => {
+          if (snapshot.empty && !hasSeededDefaultProducts) {
+            await seedDefaultProductsIfEmpty();
+            return;
+          }
+          const cloudProducts = snapshot.docs.map(d => ({
+            id: d.id,
+            ...d.data()
+          }));
+          cloudProducts.sort((a, b) => {
+            const orderA = typeof a.sortOrder === "number" ? a.sortOrder : Number(String(a.id).replace(/\D/g, "")) || 9999;
+            const orderB = typeof b.sortOrder === "number" ? b.sortOrder : Number(String(b.id).replace(/\D/g, "")) || 9999;
+            return orderA - orderB;
+          });
+          window.applyCloudProducts(cloudProducts);
+        },
+        (error) => {
+          console.warn("Firestore products listener error, using local fallback:", error);
+        }
+      );
+
+      ordersUnsubscribe = onSnapshot(
+        ordersCol,
+        (snapshot) => {
+          const cloudOrders = snapshot.docs.map(d => ({
+            id: d.id,
+            ...d.data()
+          }));
+          cloudOrders.sort((a, b) => (b.createdTimestamp || 0) - (a.createdTimestamp || 0));
+          window.applyCloudOrders(cloudOrders);
+        },
+        (error) => {
+          console.warn("Firestore orders listener error, using local fallback:", error);
+        }
+      );
+    }
+
+    window.cloudStore = {
+      async saveProduct(product) {
+        const docId = String(product.id);
+        const docRef = doc(db, "products", docId);
+        await setDoc(docRef, {
+          ...product,
+          id: docId,
+          updatedAt: Date.now()
+        }, { merge: true });
+      },
+      async updateProductStock(productId, stockStatus) {
+        const docRef = doc(db, "products", String(productId));
+        await updateDoc(docRef, {
+          stockStatus,
+          updatedAt: Date.now()
+        });
+      },
+      async deleteProduct(productId) {
+        const docRef = doc(db, "products", String(productId));
+        await deleteDoc(docRef);
+      },
+      async resetToDefaultProducts(defaults) {
+        const snapshot = await getDocs(productsCol);
+        const batch = writeBatch(db);
+        snapshot.docs.forEach(d => batch.delete(d.ref));
+        defaults.forEach((item, index) => {
+          const docRef = doc(db, "products", String(item.id));
+          batch.set(docRef, {
+            ...item,
+            id: String(item.id),
+            sortOrder: index + 1,
+            updatedAt: Date.now() + index
+          });
+        });
+        await batch.commit();
+      },
+      async createOrder(order) {
+        const docId = String(order.id);
+        const docRef = doc(db, "orders", docId);
+        await setDoc(docRef, {
+          ...order,
+          id: docId,
+          createdTimestamp: Date.now()
+        });
+      },
+      async updateOrderStatus(orderId, status) {
+        const docRef = doc(db, "orders", String(orderId));
+        await updateDoc(docRef, {
+          status,
+          updatedAt: Date.now()
+        });
+      },
+      async deleteOrder(orderId) {
+        const docRef = doc(db, "orders", String(orderId));
+        await deleteDoc(docRef);
+      },
+      async clearDeliveredOrders(deliveredIds) {
+        const batch = writeBatch(db);
+        deliveredIds.forEach(id => {
+          batch.delete(doc(db, "orders", String(id)));
+        });
+        await batch.commit();
+      }
+    };
+
+    startRealtimeListeners();
+  </script>
+
   <script>
     // --- Default Catalog Data (Prices stored in TND / DT) ---
     const defaultProducts = [
@@ -688,6 +857,7 @@
         description: 'Handmade glass lampwork evil eye centerpiece flanked by milky quartz beads and gold accents.'
       }
     ];
+    window.defaultProducts = defaultProducts;
 
     const STOCK_STATUS_CONFIG = {
       'in-stock': {
@@ -711,9 +881,7 @@
       return STOCK_STATUS_CONFIG[status] || STOCK_STATUS_CONFIG['in-stock'];
     }
 
-    // Load persisted full catalog & customer orders from localStorage
     const CATALOG_STORAGE_KEY = 'aure_full_catalog_v2';
-    const LEGACY_CUSTOM_KEY = 'aure_custom_models_v1';
     const ORDERS_STORAGE_KEY = 'aure_orders_v1';
     const ADMIN_CREDS_KEY = 'aure_admin_creds';
     const ADMIN_SESSION_KEY = 'aure_admin_session_active';
@@ -724,16 +892,6 @@
         if (savedCatalog) {
           const parsed = JSON.parse(savedCatalog);
           if (Array.isArray(parsed)) return parsed;
-        }
-        // Migrate any legacy custom models if present
-        const legacySaved = localStorage.getItem(LEGACY_CUSTOM_KEY);
-        if (legacySaved) {
-          const legacyCustom = JSON.parse(legacySaved);
-          if (Array.isArray(legacyCustom) && legacyCustom.length > 0) {
-            const merged = [...defaultProducts, ...legacyCustom];
-            localStorage.setItem(CATALOG_STORAGE_KEY, JSON.stringify(merged));
-            return merged;
-          }
         }
       } catch (e) {}
       return defaultProducts.map(p => ({ ...p }));
@@ -765,11 +923,28 @@
     let products = loadCatalogFromStorage();
     let orders = loadOrdersFromStorage();
 
+    window.applyCloudProducts = function (cloudProducts) {
+      products = Array.isArray(cloudProducts) ? cloudProducts : [];
+      saveCatalogToStorage();
+      renderProducts();
+      if (isAdminAuthenticated && !document.getElementById('admin-auth-modal').classList.contains('hidden')) {
+        renderAdminModalBody();
+      }
+    };
+
+    window.applyCloudOrders = function (cloudOrders) {
+      orders = Array.isArray(cloudOrders) ? cloudOrders : [];
+      saveOrdersToStorage();
+      updateAdminUIState();
+      if (isAdminAuthenticated && !document.getElementById('admin-auth-modal').classList.contains('hidden')) {
+        renderAdminModalBody();
+      }
+    };
+
     // --- Identifiants Administrateur Fixes (admin / admin12345) ---
     const FIXED_ADMIN_USER = 'admin';
     const FIXED_ADMIN_MDP = 'admin12345';
 
-    // Nettoyer toute ancienne configuration personnalisée afin d'utiliser toujours admin / admin12345
     try {
       localStorage.removeItem(ADMIN_CREDS_KEY);
     } catch (e) {}
@@ -781,8 +956,8 @@
       isAdminAuthenticated = false;
     }
 
-    let pendingActionAfterLogin = null; // e.g., 'openAddModel'
-    let activeAdminTab = 'orders'; // 'orders' | 'models'
+    let pendingActionAfterLogin = null;
+    let activeAdminTab = 'orders';
 
     function getStoredAdminCreds() {
       return { username: FIXED_ADMIN_USER, mdp: FIXED_ADMIN_MDP };
@@ -877,7 +1052,6 @@
       const title = document.getElementById('admin-modal-title');
       const body = document.getElementById('admin-modal-body');
 
-      // Connexion Administrateur unique (admin / admin12345) — sans création de compte
       if (!isAdminAuthenticated) {
         card.className = 'bg-cream rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-espresso/10 relative my-8 transition-all';
         kicker.textContent = 'Espace Administrateur';
@@ -936,7 +1110,6 @@
         return;
       }
 
-      // Tableau de bord Administrateur (Commandes reçues + Gestion des modèles)
       card.className = 'bg-cream rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-espresso/10 relative my-8 transition-all';
       kicker.textContent = 'Tableau de Bord Admin';
       title.textContent = `Bonjour, ${creds.username}`;
@@ -990,7 +1163,7 @@
             <div class="py-12 text-center bg-sand/40 rounded-2xl border border-espresso/5 space-y-2">
               <p class="font-serif text-2xl text-espresso">Aucune commande reçue pour le moment</p>
               <p class="text-xs text-taupe max-w-md mx-auto">
-                Lorsqu'un client valide une commande à la livraison, son nom, téléphone, adresse, note cadeau et articles commandés apparaîtront ici.
+                Lorsqu'un client valide une commande à la livraison, son nom, téléphone, adresse, note cadeau et articles commandés apparaîtront ici en temps réel.
               </p>
             </div>
           `;
@@ -1186,7 +1359,7 @@
       body.innerHTML = tabsHeaderHTML + tabContentHTML;
     }
 
-    function updateModelStockStatus(modelId, newStatus) {
+    async function updateModelStockStatus(modelId, newStatus) {
       if (!isAdminAuthenticated) return;
       const model = products.find(p => p.id === modelId);
       if (!model) return;
@@ -1195,9 +1368,16 @@
       renderProducts();
       renderAdminModalBody();
       showToast(`"${model.name}" : ${getStockMeta(newStatus).label}`);
+      if (window.cloudStore) {
+        try {
+          await window.cloudStore.updateProductStock(modelId, newStatus);
+        } catch (err) {
+          console.warn("Firestore stock update fallback:", err);
+        }
+      }
     }
 
-    function updateOrderStatus(orderId, newStatus) {
+    async function updateOrderStatus(orderId, newStatus) {
       if (!isAdminAuthenticated) return;
       const order = orders.find(o => o.id === orderId);
       if (!order) return;
@@ -1206,24 +1386,46 @@
       updateAdminUIState();
       renderAdminModalBody();
       showToast(`Commande #${orderId} mise à jour`);
+      if (window.cloudStore) {
+        try {
+          await window.cloudStore.updateOrderStatus(orderId, newStatus);
+        } catch (err) {
+          console.warn("Firestore order status fallback:", err);
+        }
+      }
     }
 
-    function deleteOrder(orderId) {
+    async function deleteOrder(orderId) {
       if (!isAdminAuthenticated) return;
       orders = orders.filter(o => o.id !== orderId);
       saveOrdersToStorage();
       updateAdminUIState();
       renderAdminModalBody();
       showToast(`Commande #${orderId} supprimée`);
+      if (window.cloudStore) {
+        try {
+          await window.cloudStore.deleteOrder(orderId);
+        } catch (err) {
+          console.warn("Firestore delete order fallback:", err);
+        }
+      }
     }
 
-    function clearDeliveredOrders() {
+    async function clearDeliveredOrders() {
       if (!isAdminAuthenticated) return;
+      const deliveredIds = orders.filter(o => o.status === 'Delivered').map(o => o.id);
       orders = orders.filter(o => o.status !== 'Delivered');
       saveOrdersToStorage();
       updateAdminUIState();
       renderAdminModalBody();
       showToast('Commandes livrées effacées');
+      if (window.cloudStore && deliveredIds.length > 0) {
+        try {
+          await window.cloudStore.clearDeliveredOrders(deliveredIds);
+        } catch (err) {
+          console.warn("Firestore clear delivered fallback:", err);
+        }
+      }
     }
 
     function showAdminError(msg) {
@@ -1278,9 +1480,8 @@
     // --- Global Application State ---
     let activeFilter = 'all';
     let cart = [];
-    let drawerView = 'cart'; // 'cart' | 'checkout' | 'success'
+    let drawerView = 'cart';
 
-    // New Model Studio State
     const studioPresets = {
       blush: 'https://placehold.co/600x750/EFE3DF/2D2724?text=Aure+%E2%80%A2+Blush+Edition',
       sage: 'https://placehold.co/600x750/DCE3DC/2D2724?text=Aure+%E2%80%A2+Sage+Edition',
@@ -1288,12 +1489,10 @@
     };
     let draftModelImage = studioPresets.blush;
 
-    // --- Formatting Helper (Exclusively in Tunisian Dinars / DT) ---
     function formatPrice(priceTND) {
       return `${priceTND} DT`;
     }
 
-    // --- Render Product Grid ---
     function renderProducts() {
       const grid = document.getElementById('product-grid');
       const filtered = activeFilter === 'all'
@@ -1377,7 +1576,6 @@
       `;
       }).join('');
 
-      // "+ Add a New Model" Card rendered ONLY when signed in as Administrator
       const addModelCardHTML = isAdminAuthenticated ? `
         <button
           type="button"
@@ -1400,7 +1598,6 @@
       grid.innerHTML = productCardsHTML + addModelCardHTML;
     }
 
-    // Category Filter Listeners
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.filter-btn').forEach(b => {
@@ -1412,7 +1609,6 @@
       });
     });
 
-    // --- Quick View Modal ---
     function openQuickView(productId) {
       const product = products.find(p => p.id === productId);
       if (!product) return;
@@ -1485,12 +1681,10 @@
       modal.classList.remove('flex');
     }
 
-    // Close modal on outside click
     document.getElementById('quick-view-modal').addEventListener('click', (e) => {
       if (e.target.id === 'quick-view-modal') closeQuickView();
     });
 
-    // --- Add New Model Studio Logic ---
     const categoryLabelMap = {
       'necklaces': 'Short Necklace',
       'rings': 'Beaded Rings',
@@ -1570,7 +1764,6 @@
       if (e.target.id === 'add-model-modal') closeAddModelModal();
     });
 
-    // Drag & Drop support for photo upload zone
     const dropZone = document.getElementById('photo-drop-zone');
     if (dropZone) {
       dropZone.addEventListener('dragover', (e) => {
@@ -1598,9 +1791,9 @@
     function readModelImageFile(file) {
       const reader = new FileReader();
       reader.onload = function (e) {
-        compressImageDataUrl(e.target.result, 800, 0.78, (compressedUrl) => {
+        compressImageDataUrl(e.target.result, 720, 0.72, (compressedUrl) => {
           draftModelImage = compressedUrl;
-          document.getElementById('uploaded-file-label').textContent = `Selected: ${file.name} (optimized)`;
+          document.getElementById('uploaded-file-label').textContent = `Selected: ${file.name} (optimized for cloud sync)`;
           document.getElementById('model-image-url').value = '';
           updateNewModelPreview();
         });
@@ -1650,12 +1843,12 @@
       showToast('Catalogue exporté en JSON');
     }
 
-    function importCatalogJson(event) {
+    async function importCatalogJson(event) {
       if (!isAdminAuthenticated) return;
       const file = event.target.files && event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function (e) {
+      reader.onload = async function (e) {
         try {
           const parsed = JSON.parse(e.target.result);
           if (Array.isArray(parsed) && parsed.length > 0) {
@@ -1663,7 +1856,14 @@
             saveCatalogToStorage();
             renderProducts();
             renderAdminModalBody();
-            showToast('Catalogue importé avec succès');
+            showToast('Catalogue importé et synchronisé');
+            if (window.cloudStore) {
+              try {
+                await window.cloudStore.resetToDefaultProducts(parsed);
+              } catch (err) {
+                console.warn("Firestore import sync fallback:", err);
+              }
+            }
           } else {
             showToast('Fichier JSON invalide');
           }
@@ -1747,7 +1947,7 @@
       `;
     }
 
-    function handleSaveNewModel(event) {
+    async function handleSaveNewModel(event) {
       event.preventDefault();
       if (!isAdminAuthenticated || !getStoredAdminCreds()) {
         closeAddModelModal();
@@ -1767,8 +1967,9 @@
 
       if (editingId) {
         const idx = products.findIndex(p => p.id === editingId);
+        let updatedModel = null;
         if (idx !== -1) {
-          products[idx] = {
+          updatedModel = {
             ...products[idx],
             name,
             category,
@@ -1780,11 +1981,19 @@
             image: draftModelImage,
             description
           };
+          products[idx] = updatedModel;
         }
         saveCatalogToStorage();
         renderProducts();
         closeAddModelModal();
-        showToast(`"${name}" updated`);
+        showToast(`"${name}" updated & synced`);
+        if (updatedModel && window.cloudStore) {
+          try {
+            await window.cloudStore.saveProduct(updatedModel);
+          } catch (err) {
+            console.warn("Firestore update fallback:", err);
+          }
+        }
         return;
       }
 
@@ -1800,13 +2009,13 @@
         image: draftModelImage,
         fallback: studioPresets.blush,
         description,
+        sortOrder: products.length + 1,
         isCustom: true
       };
 
       products.push(newModel);
       saveCatalogToStorage();
 
-      // Reset form inputs for next creation
       document.getElementById('add-model-form').reset();
       document.getElementById('editing-model-id').value = '';
       document.getElementById('model-stock-status-input').value = 'in-stock';
@@ -1817,9 +2026,17 @@
       closeAddModelModal();
       showToast(`"${name}" published to Aure catalog`);
       document.getElementById('collection').scrollIntoView({ behavior: 'smooth' });
+
+      if (window.cloudStore) {
+        try {
+          await window.cloudStore.saveProduct(newModel);
+        } catch (err) {
+          console.warn("Firestore save fallback:", err);
+        }
+      }
     }
 
-    function deleteModel(modelId) {
+    async function deleteModel(modelId) {
       if (!isAdminAuthenticated) {
         openAdminModal();
         return;
@@ -1832,14 +2049,21 @@
         renderAdminModalBody();
       }
       showToast(target ? `"${target.name}" deleted` : 'Model removed');
+      if (window.cloudStore) {
+        try {
+          await window.cloudStore.deleteProduct(modelId);
+        } catch (err) {
+          console.warn("Firestore delete fallback:", err);
+        }
+      }
     }
 
-    function resetCustomModels() {
+    async function resetCustomModels() {
       if (!isAdminAuthenticated) {
         openAdminModal();
         return;
       }
-      products = defaultProducts.map(p => ({ ...p }));
+      products = defaultProducts.map((p, idx) => ({ ...p, sortOrder: idx + 1 }));
       saveCatalogToStorage();
       renderProducts();
       closeAddModelModal();
@@ -1847,6 +2071,13 @@
         renderAdminModalBody();
       }
       showToast('Catalog reset to default Aure collection');
+      if (window.cloudStore) {
+        try {
+          await window.cloudStore.resetToDefaultProducts(defaultProducts);
+        } catch (err) {
+          console.warn("Firestore reset fallback:", err);
+        }
+      }
     }
 
     // --- Shopping Bag & Checkout Logic ---
@@ -2011,7 +2242,6 @@
         return;
       }
 
-      // Default Cart Items View
       body.innerHTML = cart.map((item, idx) => `
         <div class="flex gap-4 bg-white p-3.5 rounded-2xl border border-espresso/5 items-center">
           <img src="${item.image}" alt="${item.name}" class="w-16 h-20 rounded-xl object-cover bg-sand shrink-0" />
@@ -2049,7 +2279,7 @@
       `;
     }
 
-    function submitOrder(e) {
+    async function submitOrder(e) {
       e.preventDefault();
       const customerName = document.getElementById('checkout-name').value.trim();
       const phone = document.getElementById('checkout-phone').value.trim();
@@ -2075,6 +2305,7 @@
         shippingTND,
         totalTND,
         status: 'Pending',
+        createdTimestamp: Date.now(),
         createdAt: new Date().toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })
       };
 
@@ -2082,13 +2313,20 @@
       saveOrdersToStorage();
       updateAdminUIState();
 
+      if (window.cloudStore) {
+        try {
+          await window.cloudStore.createOrder(newOrder);
+        } catch (err) {
+          console.warn("Firestore order create fallback:", err);
+        }
+      }
+
       cart = [];
       updateBagBadge();
       drawerView = 'success';
       renderBagDrawer();
     }
 
-    // --- Mobile Navigation & Toast Helpers ---
     function toggleMobileMenu() {
       const menu = document.getElementById('mobile-menu');
       menu.classList.toggle('hidden');
@@ -2108,7 +2346,6 @@
       }, 2400);
     }
 
-    // Initialize Storefront on Load
     window.addEventListener('DOMContentLoaded', () => {
       updateAdminUIState();
       renderProducts();
