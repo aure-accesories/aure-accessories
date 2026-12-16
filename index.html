@@ -61,19 +61,8 @@
         <a href="#our-story" class="hover:text-espresso transition">Our Craft</a>
       </nav>
 
-      <!-- Right Utility Actions: Admin Access, Add Model & Shopping Bag -->
+      <!-- Right Utility Actions: Add Model & Shopping Bag -->
       <div class="flex items-center space-x-2 sm:space-x-3">
-        <!-- Discreet Administrator Lock / Session Button -->
-        <button
-          id="admin-nav-btn"
-          onclick="openAdminModal()"
-          aria-label="Administrator login and settings"
-          class="px-3 py-2 rounded-full bg-cream hover:bg-sand text-espresso border border-espresso/15 text-xs font-medium flex items-center gap-1.5 transition"
-        >
-          <span id="admin-lock-icon" class="text-terracotta text-xs">🔒</span>
-          <span id="admin-nav-label">Admin</span>
-        </button>
-
         <!-- Studio Add Model Trigger (Visible ONLY when signed in as Administrator) -->
         <button
           id="nav-add-model-btn"
@@ -300,10 +289,17 @@
 
       <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-taupe gap-4">
         <p>© 2026 Aure Accessories. All pieces handcrafted with love.</p>
-        <div class="flex items-center gap-4">
+        <div class="flex flex-wrap items-center gap-4">
           <p>Cash on Delivery available across Tunisia</p>
-          <button onclick="openAdminModal()" class="text-taupe hover:text-espresso underline underline-offset-4 transition">
-            Admin Portal
+          <!-- Bouton Administrateur Fixé dans le Pied de Page -->
+          <button
+            id="admin-nav-btn"
+            onclick="openAdminModal()"
+            aria-label="Connexion et paramètres administrateur"
+            class="px-4 py-2 rounded-full bg-cream hover:bg-blush text-espresso border border-espresso/15 text-xs font-medium flex items-center gap-1.5 shadow-xs transition"
+          >
+            <span id="admin-lock-icon" class="text-terracotta text-xs">🔒</span>
+            <span id="admin-nav-label">Admin</span>
           </button>
         </div>
       </div>
@@ -316,15 +312,15 @@
       <!-- Header -->
       <div class="px-6 py-5 bg-sand/70 border-b border-espresso/10 flex items-center justify-between">
         <div>
-          <span id="admin-modal-kicker" class="text-[11px] uppercase tracking-[0.2em] text-terracotta font-semibold">Atelier Security</span>
-          <h3 id="admin-modal-title" class="font-serif text-2xl sm:text-3xl text-espresso">Administrator Access</h3>
+          <span id="admin-modal-kicker" class="text-[11px] uppercase tracking-[0.2em] text-terracotta font-semibold">Espace Administrateur</span>
+          <h3 id="admin-modal-title" class="font-serif text-2xl sm:text-3xl text-espresso">Connexion Admin</h3>
         </div>
-        <button onclick="closeAdminModal()" aria-label="Close Administrator Modal" class="w-9 h-9 rounded-full bg-white/90 text-espresso flex items-center justify-center hover:bg-blush transition shadow-xs">
+        <button onclick="closeAdminModal()" aria-label="Fermer la fenêtre admin" class="w-9 h-9 rounded-full bg-white/90 text-espresso flex items-center justify-center hover:bg-blush transition shadow-xs">
           ✕
         </button>
       </div>
 
-      <!-- Dynamic Body (First-Time Setup / Sign In / Active Admin Dashboard) -->
+      <!-- Dynamic Body (Connexion Admin / Tableau de bord Admin) -->
       <div id="admin-modal-body" class="p-6 sm:p-7 space-y-5">
         <!-- Rendered dynamically by renderAdminModalBody() -->
       </div>
@@ -407,7 +403,7 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label for="model-category-input" class="block text-xs uppercase tracking-widest text-taupe font-semibold mb-1.5">
                 Category *
@@ -438,6 +434,21 @@
                 <option value="Handmade">Handmade</option>
                 <option value="Bestseller">Bestseller</option>
                 <option value="">No Tag</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="model-stock-status-input" class="block text-xs uppercase tracking-widest text-taupe font-semibold mb-1.5">
+                État de disponibilité *
+              </label>
+              <select
+                id="model-stock-status-input"
+                onchange="updateNewModelPreview()"
+                class="w-full px-4 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-espresso"
+              >
+                <option value="in-stock">En stock</option>
+                <option value="out-of-stock">En rupture de stock</option>
+                <option value="made-to-order">Sur commande</option>
               </select>
             </div>
           </div>
@@ -587,6 +598,7 @@
         categoryLabel: 'Short Necklace',
         priceTND: 45,
         badge: 'Bestseller',
+        stockStatus: 'in-stock',
         image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80',
         fallback: 'https://placehold.co/600x750/EFE3DF/2D2724?text=Celeste+Choker',
         description: 'Irregular baroque freshwater pearls paired with soft blush Japanese seed beads and an 18k gold-plated lobster clasp (38cm + 5cm extender).'
@@ -598,6 +610,7 @@
         categoryLabel: 'Beaded Rings',
         priceTND: 24,
         badge: 'Set of 3',
+        stockStatus: 'in-stock',
         image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=80',
         fallback: 'https://placehold.co/600x750/DCE3DC/2D2724?text=Petal+Ring+Trio',
         description: 'Three stackable floral seed-bead rings crafted on flexible Japanese elastic thread in sage, cream, and rose quartz tones.'
@@ -609,6 +622,7 @@
         categoryLabel: 'Twin Set',
         priceTND: 54,
         badge: 'Gift Favorite',
+        stockStatus: 'made-to-order',
         image: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80',
         fallback: 'https://placehold.co/600x750/F2ECE4/2D2724?text=Amour+Twin+Set',
         description: 'Two matching pastel beaded bracelets featuring gold-rimmed mother-of-pearl letter tiles and delicate heart charms.'
@@ -620,6 +634,7 @@
         categoryLabel: 'Charm Bracelet',
         priceTND: 35,
         badge: 'New',
+        stockStatus: 'in-stock',
         image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80',
         fallback: 'https://placehold.co/600x750/EFE3DF/2D2724?text=Soleil+Bracelet',
         description: 'Warm honey-amber glass beads accented with a mini gold sunburst medallion and freshwater pearl drops.'
@@ -631,6 +646,7 @@
         categoryLabel: 'Short Necklace',
         priceTND: 42,
         badge: '',
+        stockStatus: 'in-stock',
         image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=700&q=80',
         fallback: 'https://placehold.co/600x750/DCE3DC/2D2724?text=Meadow+Daisy+Necklace',
         description: 'Hand-woven micro daisy chain in creamy ivory and butter yellow beads. Lightweight and effortless for layering.'
@@ -642,6 +658,7 @@
         categoryLabel: 'Beaded Rings',
         priceTND: 20,
         badge: '',
+        stockStatus: 'in-stock',
         image: 'https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=700&q=80',
         fallback: 'https://placehold.co/600x750/F2ECE4/2D2724?text=Nacre+Ring+Duo',
         description: 'Minimalist duo combining tiny 14k gold-filled spacer beads with lustrous natural river pearls.'
@@ -653,6 +670,7 @@
         categoryLabel: 'Twin Set',
         priceTND: 58,
         badge: 'Limited',
+        stockStatus: 'made-to-order',
         image: 'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=700&q=80',
         fallback: 'https://placehold.co/600x750/EFE3DF/2D2724?text=Sea+Twin+Set',
         description: 'Ocean-mist blue glass beads paired with mini shell charms—one for you and one for someone dear.'
@@ -664,11 +682,34 @@
         categoryLabel: 'Charm Bracelet',
         priceTND: 32,
         badge: '',
+        stockStatus: 'out-of-stock',
         image: 'https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=700&q=80',
         fallback: 'https://placehold.co/600x750/DCE3DC/2D2724?text=Evil+Eye+Bracelet',
         description: 'Handmade glass lampwork evil eye centerpiece flanked by milky quartz beads and gold accents.'
       }
     ];
+
+    const STOCK_STATUS_CONFIG = {
+      'in-stock': {
+        label: 'En stock',
+        badgeClass: 'bg-sage text-espresso',
+        dotClass: 'bg-emerald-700'
+      },
+      'out-of-stock': {
+        label: 'En rupture de stock',
+        badgeClass: 'bg-red-100 text-red-800',
+        dotClass: 'bg-red-600'
+      },
+      'made-to-order': {
+        label: 'Sur commande',
+        badgeClass: 'bg-blush text-espresso',
+        dotClass: 'bg-terracotta'
+      }
+    };
+
+    function getStockMeta(status) {
+      return STOCK_STATUS_CONFIG[status] || STOCK_STATUS_CONFIG['in-stock'];
+    }
 
     // Load persisted full catalog & customer orders from localStorage
     const CATALOG_STORAGE_KEY = 'aure_full_catalog_v2';
@@ -724,34 +765,27 @@
     let products = loadCatalogFromStorage();
     let orders = loadOrdersFromStorage();
 
-    // --- Single Administrator One-Time Setup & Persistent Session State ---
-    function getStoredAdminCreds() {
-      try {
-        const raw = localStorage.getItem(ADMIN_CREDS_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch (e) {
-        return null;
-      }
-    }
+    // --- Identifiants Administrateur Fixes (admin / admin12345) ---
+    const FIXED_ADMIN_USER = 'admin';
+    const FIXED_ADMIN_MDP = 'admin12345';
 
-    // Once the single administrator User and MDP are set, keep the session active automatically
-    let isAdminAuthenticated = Boolean(getStoredAdminCreds());
-    if (isAdminAuthenticated) {
-      try {
-        localStorage.setItem(ADMIN_SESSION_KEY, 'true');
-      } catch (e) {}
+    // Nettoyer toute ancienne configuration personnalisée afin d'utiliser toujours admin / admin12345
+    try {
+      localStorage.removeItem(ADMIN_CREDS_KEY);
+    } catch (e) {}
+
+    let isAdminAuthenticated = false;
+    try {
+      isAdminAuthenticated = sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
+    } catch (e) {
+      isAdminAuthenticated = false;
     }
 
     let pendingActionAfterLogin = null; // e.g., 'openAddModel'
-    let activeAdminTab = 'orders'; // 'orders' | 'models' | 'security'
+    let activeAdminTab = 'orders'; // 'orders' | 'models'
 
     function getStoredAdminCreds() {
-      try {
-        const raw = localStorage.getItem(ADMIN_CREDS_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch (e) {
-        return null;
-      }
+      return { username: FIXED_ADMIN_USER, mdp: FIXED_ADMIN_MDP };
     }
 
     function updateAdminUIState() {
@@ -766,19 +800,19 @@
 
       const pendingOrdersCount = orders.filter(o => o.status === 'Pending').length;
 
-      if (isAdminAuthenticated && creds) {
-        navBtn.className = 'px-3 py-2 rounded-full bg-sage/60 hover:bg-sage text-espresso border border-espresso/15 text-xs font-medium flex items-center gap-1.5 transition';
+      if (isAdminAuthenticated) {
+        navBtn.className = 'px-4 py-2 rounded-full bg-sage/90 hover:bg-sage text-espresso border border-espresso/15 text-xs font-medium flex items-center gap-1.5 shadow-xs transition';
         lockIcon.textContent = '🔓';
-        navLabel.innerHTML = `Admin: ${creds.username}${pendingOrdersCount > 0 ? ` <span class="ml-1 px-1.5 py-0.2 rounded-full bg-terracotta text-cream text-[10px]">${pendingOrdersCount}</span>` : ''}`;
+        navLabel.innerHTML = `${creds.username}${pendingOrdersCount > 0 ? ` <span class="ml-1 px-1.5 py-0.2 rounded-full bg-terracotta text-cream text-[10px]">${pendingOrdersCount}</span>` : ''}`;
         if (navAddModelBtn) {
           navAddModelBtn.classList.remove('hidden');
           navAddModelBtn.classList.add('flex');
         }
         if (mobileAddModelBtn) mobileAddModelBtn.classList.remove('hidden');
-        if (mobileLabel) mobileLabel.textContent = `Admin Dashboard (${creds.username})`;
-        if (studioBadge) studioBadge.textContent = `Admin: ${creds.username}`;
+        if (mobileLabel) mobileLabel.textContent = `Tableau Admin (${creds.username})`;
+        if (studioBadge) studioBadge.textContent = `Admin : ${creds.username}`;
       } else {
-        navBtn.className = 'px-3 py-2 rounded-full bg-cream hover:bg-sand text-espresso border border-espresso/15 text-xs font-medium flex items-center gap-1.5 transition';
+        navBtn.className = 'px-4 py-2 rounded-full bg-cream hover:bg-blush text-espresso border border-espresso/15 text-xs font-medium flex items-center gap-1.5 shadow-xs transition';
         lockIcon.textContent = '🔒';
         navLabel.textContent = 'Admin';
         if (navAddModelBtn) {
@@ -786,15 +820,15 @@
           navAddModelBtn.classList.remove('flex');
         }
         if (mobileAddModelBtn) mobileAddModelBtn.classList.add('hidden');
-        if (mobileLabel) mobileLabel.textContent = 'Administrator Access';
+        if (mobileLabel) mobileLabel.textContent = 'Connexion Admin';
       }
     }
 
     function requestAddModelAccess() {
-      if (isAdminAuthenticated && getStoredAdminCreds()) {
+      if (isAdminAuthenticated) {
         openAddModelModal();
       } else {
-        showToast('Administrator login required to add models');
+        showToast('Connexion administrateur requise pour ajouter un modèle');
         pendingActionAfterLogin = 'openAddModel';
         openAdminModal();
       }
@@ -824,10 +858,10 @@
       if (!input) return;
       if (input.type === 'password') {
         input.type = 'text';
-        btnEl.textContent = 'Hide';
+        btnEl.textContent = 'Masquer';
       } else {
         input.type = 'password';
-        btnEl.textContent = 'Show';
+        btnEl.textContent = 'Afficher';
       }
     }
 
@@ -843,99 +877,40 @@
       const title = document.getElementById('admin-modal-title');
       const body = document.getElementById('admin-modal-body');
 
-      // Case 1: One-Time Setup (Enter User & MDP just once for the single administrator)
-      if (!creds) {
-        card.className = 'bg-cream rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-espresso/10 relative my-8 transition-all';
-        kicker.textContent = 'One-Time Setup';
-        title.textContent = 'Set Administrator User & MDP';
-        body.innerHTML = `
-          <p class="text-xs text-taupe leading-relaxed">
-            Enter your single administrator <span class="font-semibold text-espresso">User</span> and <span class="font-semibold text-espresso">Password (MDP)</span> just once. Once saved, you stay signed in automatically to receive orders and manage models.
-          </p>
-          <form onsubmit="handleAdminSetup(event)" class="space-y-4">
-            <div>
-              <label for="setup-admin-user" class="block text-xs uppercase tracking-widest text-taupe font-semibold mb-1.5">
-                Administrator User *
-              </label>
-              <input
-                id="setup-admin-user"
-                type="text"
-                required
-                minlength="3"
-                placeholder="e.g., aure_admin"
-                class="w-full px-4 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-espresso"
-              />
-            </div>
-
-            <div>
-              <label for="setup-admin-mdp" class="block text-xs uppercase tracking-widest text-taupe font-semibold mb-1.5">
-                Administrator Password (MDP) *
-              </label>
-              <div class="relative">
-                <input
-                  id="setup-admin-mdp"
-                  type="password"
-                  required
-                  minlength="4"
-                  placeholder="Enter your password (MDP)"
-                  class="w-full px-4 py-2.5 pr-16 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-espresso"
-                />
-                <button
-                  type="button"
-                  onclick="togglePasswordVisibility('setup-admin-mdp', this)"
-                  class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-medium text-taupe hover:text-espresso"
-                >
-                  Show
-                </button>
-              </div>
-            </div>
-
-            <p id="admin-auth-error" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 px-3.5 py-2 rounded-xl"></p>
-
-            <button
-              type="submit"
-              class="w-full py-3.5 rounded-full bg-espresso text-cream text-sm font-medium hover:bg-terracotta transition shadow-sm"
-            >
-              Save Once & Unlock Admin
-            </button>
-          </form>
-        `;
-        return;
-      }
-
-      // Case 2: If temporarily locked in-session, allow quick one-click re-unlock or direct login
+      // Connexion Administrateur unique (admin / admin12345) — sans création de compte
       if (!isAdminAuthenticated) {
         card.className = 'bg-cream rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-espresso/10 relative my-8 transition-all';
-        kicker.textContent = 'Administrator Session';
-        title.textContent = `Unlock Admin (${creds.username})`;
+        kicker.textContent = 'Espace Administrateur';
+        title.textContent = 'Connexion Admin';
         body.innerHTML = `
           <p class="text-xs text-taupe leading-relaxed">
-            Your single administrator account <span class="font-semibold text-espresso">${creds.username}</span> is already configured. Re-enter your MDP or click below to resume your session.
+            Connectez-vous avec votre identifiant <span class="font-semibold text-espresso">admin</span> et votre mot de passe (MDP) pour recevoir les commandes et gérer les modèles.
           </p>
           <form onsubmit="handleAdminLogin(event)" class="space-y-4">
             <div>
               <label for="login-admin-user" class="block text-xs uppercase tracking-widest text-taupe font-semibold mb-1.5">
-                Administrator User *
+                Nom d'utilisateur *
               </label>
               <input
                 id="login-admin-user"
                 type="text"
                 required
-                value="${creds.username}"
+                placeholder="Entrez le nom d'utilisateur"
+                autocomplete="off"
                 class="w-full px-4 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-espresso"
               />
             </div>
 
             <div>
               <label for="login-admin-mdp" class="block text-xs uppercase tracking-widest text-taupe font-semibold mb-1.5">
-                Password (MDP) *
+                Mot de passe (MDP) *
               </label>
               <div class="relative">
                 <input
                   id="login-admin-mdp"
                   type="password"
                   required
-                  value="${creds.mdp}"
+                  placeholder="Entrez votre MDP"
                   class="w-full px-4 py-2.5 pr-16 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-espresso"
                 />
                 <button
@@ -943,7 +918,7 @@
                   onclick="togglePasswordVisibility('login-admin-mdp', this)"
                   class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-medium text-taupe hover:text-espresso"
                 >
-                  Show
+                  Afficher
                 </button>
               </div>
             </div>
@@ -954,17 +929,17 @@
               type="submit"
               class="w-full py-3.5 rounded-full bg-espresso text-cream text-sm font-medium hover:bg-terracotta transition shadow-sm"
             >
-              Unlock Admin Dashboard
+              Se connecter
             </button>
           </form>
         `;
         return;
       }
 
-      // Case 3: Authenticated Admin Atelier Dashboard (Orders + Models + Security)
+      // Tableau de bord Administrateur (Commandes reçues + Gestion des modèles)
       card.className = 'bg-cream rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-espresso/10 relative my-8 transition-all';
-      kicker.textContent = 'Admin Atelier Dashboard';
-      title.textContent = `Welcome, ${creds.username}`;
+      kicker.textContent = 'Tableau de Bord Admin';
+      title.textContent = `Bonjour, ${creds.username}`;
 
       const pendingCount = orders.filter(o => o.status === 'Pending').length;
 
@@ -976,7 +951,7 @@
               onclick="setAdminTab('orders')"
               class="px-4 py-2 rounded-full text-xs font-medium transition flex items-center gap-1.5 ${activeAdminTab === 'orders' ? 'bg-espresso text-cream' : 'bg-sand text-espresso hover:bg-blush'}"
             >
-              <span>Received Orders</span>
+              <span>Commandes reçues</span>
               <span class="px-2 py-0.5 rounded-full text-[10px] ${activeAdminTab === 'orders' ? 'bg-terracotta text-cream' : 'bg-cream text-espresso'}">${orders.length}</span>
             </button>
             <button
@@ -984,14 +959,7 @@
               onclick="setAdminTab('models')"
               class="px-4 py-2 rounded-full text-xs font-medium transition flex items-center gap-1.5 ${activeAdminTab === 'models' ? 'bg-espresso text-cream' : 'bg-sand text-espresso hover:bg-blush'}"
             >
-              <span>Manage Models (${products.length})</span>
-            </button>
-            <button
-              type="button"
-              onclick="setAdminTab('security')"
-              class="px-4 py-2 rounded-full text-xs font-medium transition ${activeAdminTab === 'security' ? 'bg-espresso text-cream' : 'bg-sand text-espresso hover:bg-blush'}"
-            >
-              User & MDP
+              <span>Gérer les modèles (${products.length})</span>
             </button>
           </div>
 
@@ -1001,14 +969,14 @@
               onclick="closeAdminModal(); openAddModelModal();"
               class="px-4 py-2 rounded-full bg-terracotta text-cream text-xs font-medium hover:bg-espresso transition"
             >
-              + Add Model
+              + Ajouter un modèle
             </button>
             <button
               type="button"
               onclick="handleAdminLogout()"
               class="px-3.5 py-2 rounded-full bg-cream hover:bg-blush text-espresso text-xs font-medium border border-espresso/15 transition"
             >
-              Log Out
+              Déconnexion
             </button>
           </div>
         </div>
@@ -1020,18 +988,18 @@
         if (orders.length === 0) {
           tabContentHTML = `
             <div class="py-12 text-center bg-sand/40 rounded-2xl border border-espresso/5 space-y-2">
-              <p class="font-serif text-2xl text-espresso">No orders received yet</p>
+              <p class="font-serif text-2xl text-espresso">Aucune commande reçue pour le moment</p>
               <p class="text-xs text-taupe max-w-md mx-auto">
-                When a customer places a Cash on Delivery order from the shopping bag, their full name, phone number, delivery address, gift note, and chosen pieces will appear right here.
+                Lorsqu'un client valide une commande à la livraison, son nom, téléphone, adresse, note cadeau et articles commandés apparaîtront ici.
               </p>
             </div>
           `;
         } else {
           tabContentHTML = `
             <div class="flex items-center justify-between text-xs text-taupe">
-              <span>${pendingCount} pending order${pendingCount === 1 ? '' : 's'} awaiting confirmation</span>
+              <span>${pendingCount} commande${pendingCount === 1 ? '' : 's'} en attente</span>
               <button type="button" onclick="clearDeliveredOrders()" class="hover:text-espresso underline underline-offset-4">
-                Clear Delivered Orders
+                Effacer les commandes livrées
               </button>
             </div>
             <div class="space-y-4 max-h-[55vh] overflow-y-auto pr-1">
@@ -1043,6 +1011,13 @@
                     ? 'bg-blush text-espresso'
                     : 'bg-terracotta text-cream';
 
+                const statusLabel =
+                  order.status === 'Delivered'
+                    ? 'Livrée'
+                    : order.status === 'Confirmed'
+                    ? 'Confirmée'
+                    : 'En attente';
+
                 return `
                   <div class="p-5 rounded-2xl bg-white border border-espresso/10 shadow-xs space-y-3">
                     <div class="flex flex-wrap items-start justify-between gap-2 border-b border-espresso/10 pb-3">
@@ -1050,29 +1025,29 @@
                         <div class="flex items-center gap-2">
                           <span class="font-serif text-xl font-semibold text-espresso">${order.customerName}</span>
                           <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider ${badgeStyle}">
-                            ${order.status}
+                            ${statusLabel}
                           </span>
                         </div>
                         <p class="text-xs text-taupe mt-0.5">
-                          Order #${order.id} • ${order.createdAt}
+                          Commande #${order.id} • ${order.createdAt}
                         </p>
                       </div>
                       <div class="text-right">
                         <p class="font-serif text-xl font-semibold text-espresso">${formatPrice(order.totalTND)}</p>
-                        <p class="text-[11px] text-taupe">Cash on Delivery</p>
+                        <p class="text-[11px] text-taupe">Paiement à la livraison</p>
                       </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                       <div class="p-3 rounded-xl bg-sand/50 space-y-1">
-                        <p class="text-[10px] uppercase tracking-widest text-taupe font-semibold">Client Contact & Address</p>
+                        <p class="text-[10px] uppercase tracking-widest text-taupe font-semibold">Client & Adresse</p>
                         <p class="text-espresso font-medium">📞 ${order.phone}</p>
                         <p class="text-espresso">📍 ${order.address}</p>
-                        ${order.giftNote ? `<p class="text-terracotta italic pt-1">💌 Gift Note: "${order.giftNote}"</p>` : ''}
+                        ${order.giftNote ? `<p class="text-terracotta italic pt-1">💌 Note cadeau : "${order.giftNote}"</p>` : ''}
                       </div>
 
                       <div class="p-3 rounded-xl bg-sand/50 space-y-1">
-                        <p class="text-[10px] uppercase tracking-widest text-taupe font-semibold">Ordered Pieces</p>
+                        <p class="text-[10px] uppercase tracking-widest text-taupe font-semibold">Articles commandés</p>
                         <ul class="space-y-1 text-espresso">
                           ${order.items.map(it => `
                             <li class="flex justify-between">
@@ -1086,27 +1061,27 @@
 
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                       <div class="flex flex-wrap items-center gap-2">
-                        <span class="text-[11px] text-taupe">Status:</span>
+                        <span class="text-[11px] text-taupe">Statut :</span>
                         <button
                           type="button"
                           onclick="updateOrderStatus('${order.id}', 'Pending')"
                           class="px-3 py-1 rounded-full text-[11px] border transition ${order.status === 'Pending' ? 'bg-espresso text-cream border-espresso' : 'bg-cream text-espresso border-espresso/15 hover:bg-sand'}"
                         >
-                          Pending
+                          En attente
                         </button>
                         <button
                           type="button"
                           onclick="updateOrderStatus('${order.id}', 'Confirmed')"
                           class="px-3 py-1 rounded-full text-[11px] border transition ${order.status === 'Confirmed' ? 'bg-espresso text-cream border-espresso' : 'bg-cream text-espresso border-espresso/15 hover:bg-sand'}"
                         >
-                          Confirmed
+                          Confirmée
                         </button>
                         <button
                           type="button"
                           onclick="updateOrderStatus('${order.id}', 'Delivered')"
                           class="px-3 py-1 rounded-full text-[11px] border transition ${order.status === 'Delivered' ? 'bg-espresso text-cream border-espresso' : 'bg-cream text-espresso border-espresso/15 hover:bg-sand'}"
                         >
-                          Delivered
+                          Livrée
                         </button>
                       </div>
 
@@ -1115,7 +1090,7 @@
                         onclick="deleteOrder('${order.id}')"
                         class="px-3 py-1 rounded-full text-[11px] text-red-700 hover:bg-red-50 border border-red-200 transition"
                       >
-                        Delete Order
+                        Supprimer
                       </button>
                     </div>
                   </div>
@@ -1124,20 +1099,23 @@
             </div>
           `;
         }
-      } else if (activeAdminTab === 'models') {
+      } else {
         tabContentHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <p class="text-xs text-taupe">Modify or delete any piece currently displayed in your Aure storefront.</p>
+            <p class="text-xs text-taupe">Modifiez l'état (En stock / Rupture / Sur commande), les détails ou supprimez n'importe quel modèle.</p>
             <button
               type="button"
               onclick="resetCustomModels()"
               class="text-xs text-taupe hover:text-espresso underline underline-offset-4"
             >
-              Restore Default 8 Models
+              Réinitialiser les 8 modèles par défaut
             </button>
           </div>
           <div class="space-y-3 max-h-[55vh] overflow-y-auto pr-1">
-            ${products.map(model => `
+            ${products.map(model => {
+              const currentStock = model.stockStatus || 'in-stock';
+              const stockMeta = getStockMeta(currentStock);
+              return `
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-white border border-espresso/10">
                 <div class="flex items-center gap-3.5 min-w-0">
                   <img
@@ -1147,98 +1125,59 @@
                     class="w-14 h-16 rounded-xl object-cover bg-sand shrink-0"
                   />
                   <div class="min-w-0">
-                    <div class="flex items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
                       <h4 class="font-serif text-lg font-medium text-espresso truncate">${model.name}</h4>
                       ${model.badge ? `<span class="px-2 py-0.5 rounded-full bg-sand text-[10px] text-espresso">${model.badge}</span>` : ''}
+                      <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${stockMeta.badgeClass}">${stockMeta.label}</span>
                     </div>
                     <p class="text-xs text-taupe">${model.categoryLabel} • <span class="font-semibold text-espresso">${formatPrice(model.priceTND)}</span></p>
                   </div>
                 </div>
 
-                <div class="flex items-center gap-2 shrink-0">
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                  <select
+                    aria-label="Changer l'état de ${model.name}"
+                    onchange="updateModelStockStatus('${model.id}', this.value)"
+                    class="px-3 py-2 rounded-full bg-sand/80 border border-espresso/15 text-xs font-medium text-espresso focus:outline-none focus:border-espresso"
+                  >
+                    <option value="in-stock" ${currentStock === 'in-stock' ? 'selected' : ''}>En stock</option>
+                    <option value="out-of-stock" ${currentStock === 'out-of-stock' ? 'selected' : ''}>En rupture de stock</option>
+                    <option value="made-to-order" ${currentStock === 'made-to-order' ? 'selected' : ''}>Sur commande</option>
+                  </select>
                   <button
                     type="button"
                     onclick="closeAdminModal(); openEditModelModal('${model.id}');"
                     class="px-4 py-2 rounded-full bg-sand hover:bg-blush text-espresso text-xs font-medium transition"
                   >
-                    ✎ Modify
+                    ✎ Modifier
                   </button>
                   <button
                     type="button"
                     onclick="deleteModel('${model.id}')"
                     class="px-4 py-2 rounded-full bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 text-xs font-medium transition"
                   >
-                    Delete
+                    Supprimer
                   </button>
                 </div>
               </div>
-            `).join('')}
+            `;
+            }).join('')}
           </div>
-        `;
-      } else {
-        // Security Tab: Update Username & Password (MDP)
-        tabContentHTML = `
-          <form onsubmit="handleAdminUpdateCreds(event)" class="max-w-md space-y-4">
-            <p class="text-xs text-taupe">Update your administrator <span class="font-semibold text-espresso">User</span> and <span class="font-semibold text-espresso">Password (MDP)</span>.</p>
-
-            <div>
-              <label for="update-current-mdp" class="block text-[11px] uppercase tracking-widest text-taupe font-semibold mb-1">Current Password (MDP) *</label>
-              <input
-                id="update-current-mdp"
-                type="password"
-                required
-                placeholder="Verify current MDP"
-                class="w-full px-4 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-espresso"
-              />
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="update-new-user" class="block text-[11px] uppercase tracking-widest text-taupe font-semibold mb-1">New Username *</label>
-                <input
-                  id="update-new-user"
-                  type="text"
-                  required
-                  minlength="3"
-                  value="${creds.username}"
-                  class="w-full px-4 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-espresso"
-                />
-              </div>
-              <div>
-                <label for="update-new-mdp" class="block text-[11px] uppercase tracking-widest text-taupe font-semibold mb-1">New Password (MDP) *</label>
-                <div class="relative">
-                  <input
-                    id="update-new-mdp"
-                    type="password"
-                    required
-                    minlength="4"
-                    placeholder="New MDP"
-                    class="w-full px-4 py-2.5 pr-14 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-espresso"
-                  />
-                  <button
-                    type="button"
-                    onclick="togglePasswordVisibility('update-new-mdp', this)"
-                    class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-medium text-taupe hover:text-espresso"
-                  >
-                    Show
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <p id="admin-auth-error" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 px-3.5 py-2 rounded-xl"></p>
-
-            <button
-              type="submit"
-              class="px-6 py-3 rounded-full bg-espresso text-cream text-xs font-medium hover:bg-terracotta transition"
-            >
-              Save Updated Credentials
-            </button>
-          </form>
         `;
       }
 
       body.innerHTML = tabsHeaderHTML + tabContentHTML;
+    }
+
+    function updateModelStockStatus(modelId, newStatus) {
+      if (!isAdminAuthenticated) return;
+      const model = products.find(p => p.id === modelId);
+      if (!model) return;
+      model.stockStatus = newStatus;
+      saveCatalogToStorage();
+      renderProducts();
+      renderAdminModalBody();
+      showToast(`"${model.name}" : ${getStockMeta(newStatus).label}`);
     }
 
     function updateOrderStatus(orderId, newStatus) {
@@ -1249,7 +1188,7 @@
       saveOrdersToStorage();
       updateAdminUIState();
       renderAdminModalBody();
-      showToast(`Order #${orderId} marked as ${newStatus}`);
+      showToast(`Commande #${orderId} mise à jour`);
     }
 
     function deleteOrder(orderId) {
@@ -1258,7 +1197,7 @@
       saveOrdersToStorage();
       updateAdminUIState();
       renderAdminModalBody();
-      showToast(`Order #${orderId} deleted`);
+      showToast(`Commande #${orderId} supprimée`);
     }
 
     function clearDeliveredOrders() {
@@ -1267,7 +1206,7 @@
       saveOrdersToStorage();
       updateAdminUIState();
       renderAdminModalBody();
-      showToast('Delivered orders cleared');
+      showToast('Commandes livrées effacées');
     }
 
     function showAdminError(msg) {
@@ -1280,7 +1219,6 @@
     function completeAdminLoginSuccess(username) {
       isAdminAuthenticated = true;
       try {
-        localStorage.setItem(ADMIN_SESSION_KEY, 'true');
         sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
       } catch (e) {}
       updateAdminUIState();
@@ -1288,29 +1226,11 @@
 
       const nextAction = pendingActionAfterLogin;
       closeAdminModal();
-      showToast(`Admin ready (${username})`);
+      showToast(`Connecté en tant que ${username}`);
 
       if (nextAction === 'openAddModel') {
         openAddModelModal();
       }
-    }
-
-    function handleAdminSetup(event) {
-      event.preventDefault();
-      const username = document.getElementById('setup-admin-user').value.trim();
-      const mdp = document.getElementById('setup-admin-mdp').value;
-
-      if (username.length < 3) {
-        showAdminError('Username must be at least 3 characters.');
-        return;
-      }
-      if (mdp.length < 4) {
-        showAdminError('Password (MDP) must be at least 4 characters.');
-        return;
-      }
-
-      localStorage.setItem(ADMIN_CREDS_KEY, JSON.stringify({ username, mdp }));
-      completeAdminLoginSuccess(username);
     }
 
     function handleAdminLogin(event) {
@@ -1319,43 +1239,23 @@
       const mdp = document.getElementById('login-admin-mdp').value;
       const creds = getStoredAdminCreds();
 
-      if (!creds || username !== creds.username || mdp !== creds.mdp) {
-        showAdminError('Invalid username or password (MDP). Please try again.');
+      if (username !== creds.username || mdp !== creds.mdp) {
+        showAdminError('Nom d’utilisateur ou mot de passe (MDP) incorrect.');
         return;
       }
 
       completeAdminLoginSuccess(creds.username);
     }
 
-    function handleAdminUpdateCreds(event) {
-      event.preventDefault();
-      const creds = getStoredAdminCreds();
-      const currentMdp = document.getElementById('update-current-mdp').value;
-      const newUsername = document.getElementById('update-new-user').value.trim();
-      const newMdp = document.getElementById('update-new-mdp').value;
-
-      if (!creds || currentMdp !== creds.mdp) {
-        showAdminError('Current password (MDP) is incorrect.');
-        return;
-      }
-      if (newUsername.length < 3 || newMdp.length < 4) {
-        showAdminError('New username (min 3 chars) and password (min 4 chars) are required.');
-        return;
-      }
-
-      localStorage.setItem(ADMIN_CREDS_KEY, JSON.stringify({ username: newUsername, mdp: newMdp }));
-      updateAdminUIState();
-      renderAdminModalBody();
-      showToast('Administrator credentials updated');
-    }
-
     function handleAdminLogout() {
       isAdminAuthenticated = false;
-      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      try {
+        sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      } catch (e) {}
       updateAdminUIState();
       renderProducts();
       closeAdminModal();
-      showToast('Signed out of Admin Mode');
+      showToast('Déconnecté de l’espace Admin');
     }
 
     // --- Global Application State ---
@@ -1383,21 +1283,32 @@
         ? products
         : products.filter(p => p.category === activeFilter);
 
-      const productCardsHTML = filtered.map(product => `
-        <article class="group bg-white rounded-3xl overflow-hidden border border-espresso/5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between relative">
+      const productCardsHTML = filtered.map(product => {
+        const stockStatus = product.stockStatus || 'in-stock';
+        const stockMeta = getStockMeta(stockStatus);
+        const isOutOfStock = stockStatus === 'out-of-stock';
+
+        return `
+        <article class="group bg-white rounded-3xl overflow-hidden border border-espresso/5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between relative ${isOutOfStock ? 'opacity-85' : ''}">
           <div>
             <div class="relative aspect-[4/5] bg-sand overflow-hidden">
               <img
                 src="${product.image}"
                 onerror="this.src='${product.fallback || studioPresets.blush}'"
                 alt="${product.name}"
-                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500 ${isOutOfStock ? 'grayscale-[35%]' : ''}"
               />
-              ${product.badge ? `
-                <span class="absolute top-3.5 left-3.5 bg-cream/90 backdrop-blur-xs text-espresso text-[11px] font-medium px-3 py-1 rounded-full">
-                  ${product.badge}
+              <div class="absolute top-3.5 left-3.5 flex flex-col gap-1.5 items-start">
+                ${product.badge ? `
+                  <span class="bg-cream/90 backdrop-blur-xs text-espresso text-[11px] font-medium px-3 py-1 rounded-full">
+                    ${product.badge}
+                  </span>
+                ` : ''}
+                <span class="inline-flex items-center gap-1.5 backdrop-blur-xs text-[10px] font-semibold px-2.5 py-1 rounded-full ${stockMeta.badgeClass}">
+                  <span class="w-1.5 h-1.5 rounded-full ${stockMeta.dotClass}"></span>
+                  ${stockMeta.label}
                 </span>
-              ` : ''}
+              </div>
               ${isAdminAuthenticated ? `
                 <div class="absolute top-3.5 right-3.5 flex items-center gap-1.5 z-10">
                   <button
@@ -1430,17 +1341,24 @@
               <h3 class="font-serif text-xl font-medium text-espresso mt-1">${product.name}</h3>
             </div>
           </div>
-          <div class="px-5 pb-5 pt-2 flex items-center justify-between">
+          <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-2">
             <span class="font-medium text-base text-espresso">${formatPrice(product.priceTND)}</span>
-            <button
-              onclick="addToBag('${product.id}')"
-              class="px-4 py-2 rounded-full bg-sand hover:bg-espresso hover:text-cream text-espresso text-xs font-medium transition"
-            >
-              + Add to Bag
-            </button>
+            ${isOutOfStock ? `
+              <span class="px-3.5 py-2 rounded-full bg-sand/70 text-taupe text-xs font-medium cursor-not-allowed">
+                Rupture
+              </span>
+            ` : `
+              <button
+                onclick="addToBag('${product.id}')"
+                class="px-4 py-2 rounded-full bg-sand hover:bg-espresso hover:text-cream text-espresso text-xs font-medium transition"
+              >
+                + Add to Bag
+              </button>
+            `}
           </div>
         </article>
-      `).join('');
+      `;
+      }).join('');
 
       // "+ Add a New Model" Card rendered ONLY when signed in as Administrator
       const addModelCardHTML = isAdminAuthenticated ? `
@@ -1482,6 +1400,10 @@
       const product = products.find(p => p.id === productId);
       if (!product) return;
 
+      const stockStatus = product.stockStatus || 'in-stock';
+      const stockMeta = getStockMeta(stockStatus);
+      const isOutOfStock = stockStatus === 'out-of-stock';
+
       const modal = document.getElementById('quick-view-modal');
       const content = document.getElementById('quick-view-content');
 
@@ -1496,7 +1418,13 @@
         </div>
         <div class="p-7 sm:p-8 flex flex-col justify-between space-y-6">
           <div class="space-y-3">
-            <span class="text-xs uppercase tracking-widest text-terracotta font-medium">${product.categoryLabel}</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs uppercase tracking-widest text-terracotta font-medium">${product.categoryLabel}</span>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${stockMeta.badgeClass}">
+                <span class="w-1.5 h-1.5 rounded-full ${stockMeta.dotClass}"></span>
+                ${stockMeta.label}
+              </span>
+            </div>
             <h3 class="font-serif text-3xl text-espresso">${product.name}</h3>
             <p class="text-xl font-medium text-espresso">${formatPrice(product.priceTND)}</p>
             <p class="text-sm text-taupe leading-relaxed font-light pt-2">${product.description}</p>
@@ -1511,12 +1439,22 @@
               <li>• Adjustable sizing for comfortable fit</li>
             </ul>
           </div>
-          <button
-            onclick="addToBag('${product.id}'); closeQuickView();"
-            class="w-full py-3.5 rounded-full bg-espresso text-cream text-sm font-medium hover:bg-terracotta transition"
-          >
-            Add to Bag — ${formatPrice(product.priceTND)}
-          </button>
+          ${isOutOfStock ? `
+            <button
+              type="button"
+              disabled
+              class="w-full py-3.5 rounded-full bg-sand text-taupe text-sm font-medium cursor-not-allowed"
+            >
+              En rupture de stock
+            </button>
+          ` : `
+            <button
+              onclick="addToBag('${product.id}'); closeQuickView();"
+              class="w-full py-3.5 rounded-full bg-espresso text-cream text-sm font-medium hover:bg-terracotta transition"
+            >
+              Add to Bag — ${formatPrice(product.priceTND)}
+            </button>
+          `}
         </div>
       `;
 
@@ -1552,6 +1490,7 @@
       document.getElementById('editing-model-id').value = '';
       document.getElementById('add-model-form').reset();
       document.getElementById('model-price-input').value = 38;
+      document.getElementById('model-stock-status-input').value = 'in-stock';
       draftModelImage = studioPresets.blush;
       document.getElementById('uploaded-file-label').textContent = 'Supports JPG, PNG, WebP from your phone or computer';
       document.getElementById('studio-modal-kicker').textContent = 'Atelier Catalog Manager';
@@ -1576,6 +1515,7 @@
       document.getElementById('model-name-input').value = model.name;
       document.getElementById('model-price-input').value = model.priceTND;
       document.getElementById('model-category-input').value = model.category;
+      document.getElementById('model-stock-status-input').value = model.stockStatus || 'in-stock';
 
       const badgeSelect = document.getElementById('model-badge-input');
       const existingBadgeOption = Array.from(badgeSelect.options).some(opt => opt.value === (model.badge || ''));
@@ -1673,6 +1613,9 @@
       const categoryKey = document.getElementById('model-category-input').value;
       const categoryLabel = categoryLabelMap[categoryKey] || 'Short Necklace';
       const badge = document.getElementById('model-badge-input').value;
+      const stockStatus = document.getElementById('model-stock-status-input').value || 'in-stock';
+      const stockMeta = getStockMeta(stockStatus);
+      const isOutOfStock = stockStatus === 'out-of-stock';
 
       const previewContainer = document.getElementById('new-model-live-preview');
       previewContainer.innerHTML = `
@@ -1685,11 +1628,17 @@
                 alt="${name}"
                 class="w-full h-full object-cover"
               />
-              ${badge ? `
-                <span class="absolute top-3.5 left-3.5 bg-cream/90 backdrop-blur-xs text-espresso text-[11px] font-medium px-3 py-1 rounded-full">
-                  ${badge}
+              <div class="absolute top-3.5 left-3.5 flex flex-col gap-1.5 items-start">
+                ${badge ? `
+                  <span class="bg-cream/90 backdrop-blur-xs text-espresso text-[11px] font-medium px-3 py-1 rounded-full">
+                    ${badge}
+                  </span>
+                ` : ''}
+                <span class="inline-flex items-center gap-1.5 backdrop-blur-xs text-[10px] font-semibold px-2.5 py-1 rounded-full ${stockMeta.badgeClass}">
+                  <span class="w-1.5 h-1.5 rounded-full ${stockMeta.dotClass}"></span>
+                  ${stockMeta.label}
                 </span>
-              ` : ''}
+              </div>
             </div>
             <div class="p-5 pb-2">
               <p class="text-[11px] uppercase tracking-widest text-taupe">${categoryLabel}</p>
@@ -1698,9 +1647,15 @@
           </div>
           <div class="px-5 pb-5 pt-2 flex items-center justify-between">
             <span class="font-medium text-base text-espresso">${formatPrice(price)}</span>
-            <span class="px-4 py-2 rounded-full bg-sand text-espresso text-xs font-medium">
-              + Add to Bag
-            </span>
+            ${isOutOfStock ? `
+              <span class="px-3.5 py-2 rounded-full bg-sand/70 text-taupe text-xs font-medium">
+                Rupture
+              </span>
+            ` : `
+              <span class="px-4 py-2 rounded-full bg-sand text-espresso text-xs font-medium">
+                + Add to Bag
+              </span>
+            `}
           </div>
         </article>
       `;
@@ -1719,6 +1674,7 @@
       const category = document.getElementById('model-category-input').value;
       const categoryLabel = categoryLabelMap[category] || 'Accessory';
       const badge = document.getElementById('model-badge-input').value;
+      const stockStatus = document.getElementById('model-stock-status-input').value || 'in-stock';
       const materials = document.getElementById('model-materials-input').value.trim();
       const rawDesc = document.getElementById('model-desc-input').value.trim();
       const description = rawDesc || 'Handcrafted to order in the Aure studio using luminous beads and tarnish-resistant findings.';
@@ -1733,6 +1689,7 @@
             categoryLabel,
             priceTND,
             badge,
+            stockStatus,
             materials,
             image: draftModelImage,
             description
@@ -1752,6 +1709,7 @@
         categoryLabel,
         priceTND,
         badge,
+        stockStatus,
         materials,
         image: draftModelImage,
         fallback: studioPresets.blush,
@@ -1765,6 +1723,7 @@
       // Reset form inputs for next creation
       document.getElementById('add-model-form').reset();
       document.getElementById('editing-model-id').value = '';
+      document.getElementById('model-stock-status-input').value = 'in-stock';
       draftModelImage = studioPresets.blush;
       document.getElementById('uploaded-file-label').textContent = 'Supports JPG, PNG, WebP from your phone or computer';
 
@@ -1808,6 +1767,10 @@
     function addToBag(productId) {
       const product = products.find(p => p.id === productId);
       if (!product) return;
+      if ((product.stockStatus || 'in-stock') === 'out-of-stock') {
+        showToast(`${product.name} est en rupture de stock`);
+        return;
+      }
 
       const existing = cart.find(item => item.id === productId);
       if (existing) {
